@@ -10,8 +10,8 @@ jobs:
   tps-challenge:
     uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1
     with:
-      team-name: "Le plus beau maçon de France... et les autres"
-      identity-hash: "a3709c8a4c76e19fb2f59a5ebe588109cb76ce37d77de3190c8a720051b31e8e"
+      team-name: "Le plus beau macon de France... et les autres"
+      identity-hash: "754035a9184927e0a23a21b92855a04152ae989e977b5760b80439252dd56ad2"
       sonar-org: "inspflof"
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
