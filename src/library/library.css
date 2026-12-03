@@ -133,3 +133,20 @@ h1 {
 }
 
 .page-picker p { margin: 0; color: var(--muted); }
+
+.page-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+}
+
+.book-page {
+  margin: 1.25rem 0 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: .375rem;
+  background: var(--panel);
+  font: 1rem/1.6 ui-monospace, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
