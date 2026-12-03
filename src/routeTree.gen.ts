@@ -10,33 +10,78 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SallesRoomIdRouteImport } from './routes/salles.$roomId'
+import { Route as SallesRoomIdEtageresShelfIdRouteImport } from './routes/salles.$roomId_.etageres.$shelfId'
+import { Route as SallesRoomIdEtageresShelfIdLivresBookIdRouteImport } from './routes/salles.$roomId_.etageres.$shelfId_.livres.$bookId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SallesRoomIdRoute = SallesRoomIdRouteImport.update({
+  id: '/salles/$roomId',
+  path: '/salles/$roomId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SallesRoomIdEtageresShelfIdRoute =
+  SallesRoomIdEtageresShelfIdRouteImport.update({
+    id: '/salles/$roomId_/etageres/$shelfId',
+    path: '/salles/$roomId/etageres/$shelfId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SallesRoomIdEtageresShelfIdLivresBookIdRoute =
+  SallesRoomIdEtageresShelfIdLivresBookIdRouteImport.update({
+    id: '/salles/$roomId_/etageres/$shelfId_/livres/$bookId',
+    path: '/salles/$roomId/etageres/$shelfId/livres/$bookId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/salles/$roomId': typeof SallesRoomIdRoute
+  '/salles/$roomId/etageres/$shelfId': typeof SallesRoomIdEtageresShelfIdRoute
+  '/salles/$roomId/etageres/$shelfId/livres/$bookId': typeof SallesRoomIdEtageresShelfIdLivresBookIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/salles/$roomId': typeof SallesRoomIdRoute
+  '/salles/$roomId/etageres/$shelfId': typeof SallesRoomIdEtageresShelfIdRoute
+  '/salles/$roomId/etageres/$shelfId/livres/$bookId': typeof SallesRoomIdEtageresShelfIdLivresBookIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/salles/$roomId': typeof SallesRoomIdRoute
+  '/salles/$roomId_/etageres/$shelfId': typeof SallesRoomIdEtageresShelfIdRoute
+  '/salles/$roomId_/etageres/$shelfId_/livres/$bookId': typeof SallesRoomIdEtageresShelfIdLivresBookIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/salles/$roomId'
+    | '/salles/$roomId/etageres/$shelfId'
+    | '/salles/$roomId/etageres/$shelfId/livres/$bookId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/salles/$roomId'
+    | '/salles/$roomId/etageres/$shelfId'
+    | '/salles/$roomId/etageres/$shelfId/livres/$bookId'
+  id:
+    | '__root__'
+    | '/'
+    | '/salles/$roomId'
+    | '/salles/$roomId_/etageres/$shelfId'
+    | '/salles/$roomId_/etageres/$shelfId_/livres/$bookId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SallesRoomIdRoute: typeof SallesRoomIdRoute
+  SallesRoomIdEtageresShelfIdRoute: typeof SallesRoomIdEtageresShelfIdRoute
+  SallesRoomIdEtageresShelfIdLivresBookIdRoute: typeof SallesRoomIdEtageresShelfIdLivresBookIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +93,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/salles/$roomId': {
+      id: '/salles/$roomId'
+      path: '/salles/$roomId'
+      fullPath: '/salles/$roomId'
+      preLoaderRoute: typeof SallesRoomIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/salles/$roomId_/etageres/$shelfId': {
+      id: '/salles/$roomId_/etageres/$shelfId'
+      path: '/salles/$roomId/etageres/$shelfId'
+      fullPath: '/salles/$roomId/etageres/$shelfId'
+      preLoaderRoute: typeof SallesRoomIdEtageresShelfIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/salles/$roomId_/etageres/$shelfId_/livres/$bookId': {
+      id: '/salles/$roomId_/etageres/$shelfId_/livres/$bookId'
+      path: '/salles/$roomId/etageres/$shelfId/livres/$bookId'
+      fullPath: '/salles/$roomId/etageres/$shelfId/livres/$bookId'
+      preLoaderRoute: typeof SallesRoomIdEtageresShelfIdLivresBookIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SallesRoomIdRoute: SallesRoomIdRoute,
+  SallesRoomIdEtageresShelfIdRoute: SallesRoomIdEtageresShelfIdRoute,
+  SallesRoomIdEtageresShelfIdLivresBookIdRoute:
+    SallesRoomIdEtageresShelfIdLivresBookIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
