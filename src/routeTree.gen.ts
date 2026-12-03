@@ -12,7 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as RoomRoomIdIndexRouteImport } from './routes/room/$roomId/index'
 import { Route as RoomRoomIdShelfShelfIdIndexRouteImport } from './routes/room/$roomId/shelf/$shelfId/index'
-import { Route as RoomRoomIdShelfShelfIdBookBookIdRouteRouteImport } from './routes/room/$roomId/shelf/$shelfId/book/$bookId/route'
+import { Route as RoomRoomIdShelfShelfIdBookBookIdIndexRouteImport } from './routes/room/$roomId/shelf/$shelfId/book/$bookId/index'
 import { Route as RoomRoomIdShelfShelfIdBookBookIdPagePageIdRouteImport } from './routes/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -31,31 +31,31 @@ const RoomRoomIdShelfShelfIdIndexRoute =
     path: '/room/$roomId/shelf/$shelfId/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const RoomRoomIdShelfShelfIdBookBookIdRouteRoute =
-  RoomRoomIdShelfShelfIdBookBookIdRouteRouteImport.update({
-    id: '/room/$roomId/shelf/$shelfId/book/$bookId',
-    path: '/room/$roomId/shelf/$shelfId/book/$bookId',
+const RoomRoomIdShelfShelfIdBookBookIdIndexRoute =
+  RoomRoomIdShelfShelfIdBookBookIdIndexRouteImport.update({
+    id: '/room/$roomId/shelf/$shelfId/book/$bookId/',
+    path: '/room/$roomId/shelf/$shelfId/book/$bookId/',
     getParentRoute: () => rootRouteImport,
   } as any)
 const RoomRoomIdShelfShelfIdBookBookIdPagePageIdRoute =
   RoomRoomIdShelfShelfIdBookBookIdPagePageIdRouteImport.update({
-    id: '/page/$pageId',
-    path: '/page/$pageId',
-    getParentRoute: () => RoomRoomIdShelfShelfIdBookBookIdRouteRoute,
+    id: '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId',
+    path: '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId',
+    getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/room/$roomId/': typeof RoomRoomIdIndexRoute
   '/room/$roomId/shelf/$shelfId/': typeof RoomRoomIdShelfShelfIdIndexRoute
-  '/room/$roomId/shelf/$shelfId/book/$bookId': typeof RoomRoomIdShelfShelfIdBookBookIdRouteRouteWithChildren
+  '/room/$roomId/shelf/$shelfId/book/$bookId/': typeof RoomRoomIdShelfShelfIdBookBookIdIndexRoute
   '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId': typeof RoomRoomIdShelfShelfIdBookBookIdPagePageIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/room/$roomId': typeof RoomRoomIdIndexRoute
   '/room/$roomId/shelf/$shelfId': typeof RoomRoomIdShelfShelfIdIndexRoute
-  '/room/$roomId/shelf/$shelfId/book/$bookId': typeof RoomRoomIdShelfShelfIdBookBookIdRouteRouteWithChildren
+  '/room/$roomId/shelf/$shelfId/book/$bookId': typeof RoomRoomIdShelfShelfIdBookBookIdIndexRoute
   '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId': typeof RoomRoomIdShelfShelfIdBookBookIdPagePageIdRoute
 }
 export interface FileRoutesById {
@@ -63,7 +63,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/room/$roomId/': typeof RoomRoomIdIndexRoute
   '/room/$roomId/shelf/$shelfId/': typeof RoomRoomIdShelfShelfIdIndexRoute
-  '/room/$roomId/shelf/$shelfId/book/$bookId': typeof RoomRoomIdShelfShelfIdBookBookIdRouteRouteWithChildren
+  '/room/$roomId/shelf/$shelfId/book/$bookId/': typeof RoomRoomIdShelfShelfIdBookBookIdIndexRoute
   '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId': typeof RoomRoomIdShelfShelfIdBookBookIdPagePageIdRoute
 }
 export interface FileRouteTypes {
@@ -72,7 +72,7 @@ export interface FileRouteTypes {
     | '/'
     | '/room/$roomId/'
     | '/room/$roomId/shelf/$shelfId/'
-    | '/room/$roomId/shelf/$shelfId/book/$bookId'
+    | '/room/$roomId/shelf/$shelfId/book/$bookId/'
     | '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -86,7 +86,7 @@ export interface FileRouteTypes {
     | '/'
     | '/room/$roomId/'
     | '/room/$roomId/shelf/$shelfId/'
-    | '/room/$roomId/shelf/$shelfId/book/$bookId'
+    | '/room/$roomId/shelf/$shelfId/book/$bookId/'
     | '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId'
   fileRoutesById: FileRoutesById
 }
@@ -94,7 +94,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   RoomRoomIdIndexRoute: typeof RoomRoomIdIndexRoute
   RoomRoomIdShelfShelfIdIndexRoute: typeof RoomRoomIdShelfShelfIdIndexRoute
-  RoomRoomIdShelfShelfIdBookBookIdRouteRoute: typeof RoomRoomIdShelfShelfIdBookBookIdRouteRouteWithChildren
+  RoomRoomIdShelfShelfIdBookBookIdIndexRoute: typeof RoomRoomIdShelfShelfIdBookBookIdIndexRoute
+  RoomRoomIdShelfShelfIdBookBookIdPagePageIdRoute: typeof RoomRoomIdShelfShelfIdBookBookIdPagePageIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -120,44 +121,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoomRoomIdShelfShelfIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/room/$roomId/shelf/$shelfId/book/$bookId': {
-      id: '/room/$roomId/shelf/$shelfId/book/$bookId'
+    '/room/$roomId/shelf/$shelfId/book/$bookId/': {
+      id: '/room/$roomId/shelf/$shelfId/book/$bookId/'
       path: '/room/$roomId/shelf/$shelfId/book/$bookId'
-      fullPath: '/room/$roomId/shelf/$shelfId/book/$bookId'
-      preLoaderRoute: typeof RoomRoomIdShelfShelfIdBookBookIdRouteRouteImport
+      fullPath: '/room/$roomId/shelf/$shelfId/book/$bookId/'
+      preLoaderRoute: typeof RoomRoomIdShelfShelfIdBookBookIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId': {
       id: '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId'
-      path: '/page/$pageId'
+      path: '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId'
       fullPath: '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId'
       preLoaderRoute: typeof RoomRoomIdShelfShelfIdBookBookIdPagePageIdRouteImport
-      parentRoute: typeof RoomRoomIdShelfShelfIdBookBookIdRouteRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
-
-interface RoomRoomIdShelfShelfIdBookBookIdRouteRouteChildren {
-  RoomRoomIdShelfShelfIdBookBookIdPagePageIdRoute: typeof RoomRoomIdShelfShelfIdBookBookIdPagePageIdRoute
-}
-
-const RoomRoomIdShelfShelfIdBookBookIdRouteRouteChildren: RoomRoomIdShelfShelfIdBookBookIdRouteRouteChildren =
-  {
-    RoomRoomIdShelfShelfIdBookBookIdPagePageIdRoute:
-      RoomRoomIdShelfShelfIdBookBookIdPagePageIdRoute,
-  }
-
-const RoomRoomIdShelfShelfIdBookBookIdRouteRouteWithChildren =
-  RoomRoomIdShelfShelfIdBookBookIdRouteRoute._addFileChildren(
-    RoomRoomIdShelfShelfIdBookBookIdRouteRouteChildren,
-  )
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   RoomRoomIdIndexRoute: RoomRoomIdIndexRoute,
   RoomRoomIdShelfShelfIdIndexRoute: RoomRoomIdShelfShelfIdIndexRoute,
-  RoomRoomIdShelfShelfIdBookBookIdRouteRoute:
-    RoomRoomIdShelfShelfIdBookBookIdRouteRouteWithChildren,
+  RoomRoomIdShelfShelfIdBookBookIdIndexRoute:
+    RoomRoomIdShelfShelfIdBookBookIdIndexRoute,
+  RoomRoomIdShelfShelfIdBookBookIdPagePageIdRoute:
+    RoomRoomIdShelfShelfIdBookBookIdPagePageIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
