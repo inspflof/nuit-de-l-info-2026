@@ -5,6 +5,11 @@ export const FEATURED_BOOK = '81'
 export const ENTRY_ROOM = '7c42'
 export const WALLS = ['1', '2', '3', '4']
 
+export function parsePageSelection(value: unknown) {
+  const page = typeof value === 'string' ? Number(value) : NaN
+  return Number.isInteger(page) && page >= 1 && page <= PAGE_COUNT ? String(page) : undefined
+}
+
 export function numberLabel(id: string) {
   return id.length < 2 ? id.padStart(2, '0') : id.slice(-8)
 }

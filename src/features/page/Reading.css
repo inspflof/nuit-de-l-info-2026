@@ -88,16 +88,27 @@
 }
 .page-picker {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.35rem;
+  max-width: 20rem;
   margin-bottom: 1rem;
   font: 0.8rem var(--mono);
 }
-.page-picker select {
+.page-picker label {
+  grid-column: 1 / -1;
+}
+.page-picker :is(input, button) {
   font: inherit;
   background: #e6d3ac;
   color: #322215;
   border: 1px solid #a68a5e;
   padding: 0.5rem;
+}
+.page-picker button {
+  cursor: pointer;
+}
+.page-picker button:hover {
+  background: #d7bf90;
 }
 @media (max-width: 800px) {
   .page-turn {
@@ -161,7 +172,7 @@
     line-height: 1.55;
   }
 
-  .page-picker select {
+  .page-picker :is(input, button) {
     min-height: 44px;
     font-size: 1rem;
   }

@@ -1,4 +1,4 @@
-import { useRouter } from '@tanstack/react-router'
+import { useMatch, useRouter } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import budget from './pageBudget.json'
 
@@ -20,6 +20,11 @@ function savedTotal() {
 
 export function TransferMeter() {
   const router = useRouter()
+  const textBytes = useMatch({
+    from: '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId',
+    shouldThrow: false,
+    select: match => match.loaderData?.textBytes,
+  })
   const [usage, setUsage] = useState<{ page: number; total: number }>()
   const supported = typeof PerformanceObserver !== 'undefined'
     && PerformanceObserver.supportedEntryTypes?.includes('resource')
@@ -76,7 +81,8 @@ export function TransferMeter() {
 
   return (
     <aside className="transfer-meter" aria-label="Poids des pages">
-      <span>Page <strong>{usage ? kilobytes(usage.page) : '—'}</strong></span>
+      {textBytes !== undefined && <span>Texte <strong>{kilobytes(textBytes)}</strong></span>}
+      <span>Réseau <strong>{usage ? kilobytes(usage.page) : '—'}</strong></span>
       <span>Session <strong>{usage ? kilobytes(usage.total) : '—'}</strong></span>
       <span>Seuil <strong>{kilobytes(budget.bytes)}</strong></span>
     </aside>

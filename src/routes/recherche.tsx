@@ -19,8 +19,7 @@ export const Route = createFileRoute('/recherche')({
 function SearchPage() {
   const { q } = Route.useSearch()
   const fragment = normalizeFragment(q)
-  const isMatch = /^[a-z ,.]+$/.test(fragment) && fragment.length <= FRAGMENT_LIMIT
-  const pageId = isMatch ? fragmentPageId(fragment) : '128'
+  const pageId = fragment ? fragmentPageId(fragment) : '128'
 
   return (
     <LibraryScene>
@@ -33,11 +32,11 @@ function SearchPage() {
           </section>
           <section>
             <h2 className="eyebrow">{q ? 'Résultat' : 'Exemple'}</h2>
-            {q && !isMatch ? (
+            {q && !fragment ? (
               <p className="editorial-note" role="status">Ce fragment est introuvable avec l’alphabet de la bibliothèque. Utilise des lettres, des espaces, des virgules ou des points.</p>
             ) : (
               <>
-                {isMatch && <p className="result-fragment">« {fragment} »</p>}
+                {fragment && <p className="result-fragment">« {fragment} »</p>}
                 <Link to="/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId" params={{ roomId: ENTRY_ROOM, shelfId: '2', bookId: FEATURED_BOOK, pageId }} className="hex-button primary">
                   <span>{q ? 'Lire le fragment' : 'Ouvrir la page 128'} →</span>
                 </Link>

@@ -5,7 +5,7 @@ import { FragmentForm } from '../features/page/FragmentForm'
 import './Home.css'
 
 export const Route = createFileRoute('/')({
-  loader: () => crypto.randomUUID().slice(-4),
+  loader: () => crypto.getRandomValues(new Uint16Array(1))[0].toString(16).padStart(4, '0'),
   component: Home,
 })
 

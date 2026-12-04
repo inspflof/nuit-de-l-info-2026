@@ -1,5 +1,6 @@
 import { useNavigate } from '@tanstack/react-router'
-import { PAGE_COUNT } from '../library/catalogue'
+import { useId } from 'react'
+import { PAGE_COUNT, parsePageSelection } from '../library/catalogue'
 
 export function PagePicker({ roomId, shelfId, bookId }: {
   roomId: string
@@ -7,21 +8,22 @@ export function PagePicker({ roomId, shelfId, bookId }: {
   bookId: string
 }) {
   const navigate = useNavigate()
+  const id = useId()
 
   return (
-    <label className="page-picker">
-      Aller à la page
-      <select defaultValue="" onChange={event => {
-        void navigate({
-          to: '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId',
-          params: { roomId, shelfId, bookId, pageId: event.currentTarget.value },
-        })
-      }}>
-        <option value="" disabled>Choisir une page</option>
-        {Array.from({ length: PAGE_COUNT }, (_, index) => (
-          <option value={index + 1} key={index + 1}>{index + 1}</option>
-        ))}
-      </select>
-    </label>
+    <form className="page-picker" method="get" onSubmit={event => {
+      const pageId = parsePageSelection(new FormData(event.currentTarget).get('page'))
+      if (!pageId) return
+
+      event.preventDefault()
+      void navigate({
+        to: '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId',
+        params: { roomId, shelfId, bookId, pageId },
+      })
+    }}>
+      <label htmlFor={id}>Aller à la page</label>
+      <input id={id} type="number" inputMode="numeric" name="page" min={1} max={PAGE_COUNT} placeholder={`1–${PAGE_COUNT}`} required />
+      <button type="submit">Ouvrir</button>
+    </form>
   )
 }

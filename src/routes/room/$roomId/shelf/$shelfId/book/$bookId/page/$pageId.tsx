@@ -1,13 +1,14 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
-import { generatePage, MAX_ADDRESS_LENGTH } from '../../../../../../../../features/page/generatePage.server'
+import { generatePage } from '../../../../../../../../features/page/generatePage.server'
+import { generatePageFromSeed } from '../../../../../../../../features/page/generatePage'
 import { LibraryScene, shortId } from '../../../../../../../../features/library/LibraryScene'
 import '../../../../../../../../features/page/Reading.css'
 import { OpenBook } from '../../../../../../../../features/page/OpenBook'
 import { TurningPage } from '../../../../../../../../features/page/TurningPage'
 import { fragmentFromPageId } from '../../../../../../../../features/page/fragment'
 import { FEATURED_BOOK, PAGE_COUNT, numberLabel } from '../../../../../../../../features/library/catalogue'
-import { pageAddress } from '../../../../../../../../features/page/pageAddress'
+import { MAX_ADDRESS_LENGTH, pageAddress } from '../../../../../../../../features/page/pageAddress'
 
 function validateAddress(key: unknown): string {
   if (typeof key !== 'string' || key.length === 0 || key.length > MAX_ADDRESS_LENGTH) {
@@ -21,25 +22,36 @@ const readPage = createServerFn({ method: 'GET' })
   .validator(validateAddress)
   .handler(({ data }) => generatePage(data))
 
+async function loadPage(address: string) {
+  const subtle = typeof window === 'undefined' ? undefined : window.crypto?.subtle
+  if (subtle) {
+    const digest = await subtle.digest('SHA-256', new TextEncoder().encode(address))
+    return generatePageFromSeed(new DataView(digest).getUint32(0))
+  }
+  return readPage({ data: address })
+}
+
 export const Route = createFileRoute(
   '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId',
 )({
-  loader: async ({ params: { roomId, shelfId, bookId, pageId } }) =>
-  {
-    const page = await readPage({ data: pageAddress(roomId, shelfId, bookId, pageId) })
+  staleTime: Infinity,
+  loader: async ({ params: { roomId, shelfId, bookId, pageId } }) => {
+    const address = validateAddress(pageAddress(roomId, shelfId, bookId, pageId))
+    const page = await loadPage(address)
     const fragment = fragmentFromPageId(pageId)
-    return fragment + page.slice(fragment.length)
+    const text = fragment + page.slice(fragment.length)
+    return { text, textBytes: new TextEncoder().encode(text).byteLength, isFragment: Boolean(fragment) }
   },
   component: RouteComponent,
 })
 
 function RouteComponent() {
-  const page = Route.useLoaderData()
+  const { text, isFragment } = Route.useLoaderData()
 
   const { roomId, shelfId, bookId, pageId } = Route.useParams()
 
   const numericPage = /^[1-9]\d{0,2}$/.test(pageId) ? Number(pageId) : 0
-  const pageLabel = fragmentFromPageId(pageId) ? 'Fragment' : numberLabel(pageId)
+  const pageLabel = isFragment ? 'Fragment' : numberLabel(pageId)
 
   return (
     <LibraryScene trail={<><Link to="/room/$roomId/shelf/$shelfId/book/$bookId" params={{ roomId, shelfId, bookId }}><span>Volume {shortId(bookId)}</span></Link></>}>
@@ -54,7 +66,7 @@ function RouteComponent() {
             id={pageId}
             label={pageLabel}
             number={numericPage}
-            text={page}
+            text={text}
           />
         </OpenBook>
         {numericPage > 0 && numericPage <= PAGE_COUNT && (

@@ -118,3 +118,7 @@
   font: 0.75rem var(--mono);
   font-variant-numeric: tabular-nums;
 }
+
+.transfer-meter > span {
+  white-space: nowrap;
+}

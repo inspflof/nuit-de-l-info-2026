@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import { createMemoryHistory, RouterProvider } from '@tanstack/react-router'
+import { createHash, webcrypto } from 'node:crypto'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -44,6 +45,7 @@ async function start(path: string) {
 
 beforeEach(() => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+  vi.stubGlobal('crypto', { getRandomValues: webcrypto.getRandomValues.bind(webcrypto) })
   vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: false })))
   vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined)
   root = createRoot(document)
@@ -113,12 +115,30 @@ describe('interactions de navigation', () => {
 
   it('saute à une page depuis le sommaire', async () => {
     const router = await start(book)
-    const select = element<HTMLSelectElement>('.page-picker select')
-    select.value = '128'
-    await act(async () => {
-      select.dispatchEvent(new Event('change', { bubbles: true }))
-    })
-    expect(router.state.location.pathname).toBe(book + '/page/128')
+    const form = element<HTMLFormElement>('.page-picker')
+    const input = element<HTMLInputElement>('.page-picker input')
+    input.value = '411'
+    await act(async () => { form.requestSubmit() })
+    expect(router.state.location.pathname).toBe(book)
+
+    input.value = '410'
+    await act(async () => { form.requestSubmit() })
+    expect(router.state.location.pathname).toBe(book + '/page/410')
+  })
+
+  it('génère le texte de la cote dans le navigateur sans appeler le serveur', async () => {
+    vi.stubGlobal('crypto', webcrypto)
+    failNextRead.value = true
+    try {
+      await start(book + '/page/1')
+      const text = element('.page-text').textContent ?? ''
+      const hash = createHash('sha256').update(text).digest('hex')
+
+      expect(hash).toBe('0e9cf1fe0e8925dad5b85ef930393e4ed42b6033366011ea2ef9504eb8483742')
+      expect(failNextRead.value).toBe(true)
+    } finally {
+      failNextRead.value = false
+    }
   })
 
   it('anime les changements d’écran avec l’API native et respecte le réglage de mouvement', async () => {
@@ -201,7 +221,7 @@ describe('interactions de navigation', () => {
   })
 })
 
-it('cumule les transferts de la session et remet la page à zéro lors de la navigation', async () => {
+it('mesure les transferts de la session et affiche le poids du texte lors du feuilletage local', async () => {
   let receive = (_entries: PerformanceEntry[]) => {}
   let pending: PerformanceEntry[] = []
   const disconnect = vi.fn()
@@ -244,6 +264,19 @@ it('cumule les transferts de la session et remet la page à zéro lors de la nav
 
     await act(async () => router.navigate({ to: '/a-propos', hash: 'contenu' }))
     expect(totals()).toEqual(['1,1 ko', '9,5 ko', '600 ko'])
+
+    vi.stubGlobal('crypto', webcrypto)
+    const openPage = (pageId: string) => act(async () => {
+      await router.navigate({
+        to: '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId',
+        params: { roomId: '7c42', shelfId: '2', bookId: '81', pageId },
+      })
+    })
+    await openPage('1')
+    expect(totals()).toEqual(['3,24 ko', '0 ko', '9,5 ko', '600 ko'])
+    await openPage('2')
+    expect(element('.leaf-content h2').textContent).toBe('Page / 02')
+    expect(totals()).toEqual(['3,24 ko', '0 ko', '9,5 ko', '600 ko'])
 
     pending = [timing(100)]
     await act(async () => window.dispatchEvent(new Event('pagehide')))

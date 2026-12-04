@@ -1,8 +1,5 @@
 import type { ReactNode } from 'react'
 import { createRootRoute, HeadContent, Link, Scripts } from '@tanstack/react-router'
-import '@fontsource/cormorant-garamond/latin-500.css'
-import '@fontsource/cormorant-garamond/latin-500-italic.css'
-import '@fontsource/ibm-plex-mono/latin-400.css'
 import '../styles/theme.css'
 import '../features/library/HexButton.css'
 import './SiteLayout.css'

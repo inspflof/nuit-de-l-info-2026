@@ -1,7 +1,7 @@
 import shelfArt from '../book/shelfArt.json'
 import { fragmentFromPageId, fragmentPageId, FRAGMENT_LIMIT, normalizeFragment } from '../page/fragment'
-import { generatePage, MAX_ADDRESS_LENGTH } from '../page/generatePage.server'
-import { pageAddress } from '../page/pageAddress'
+import { generatePage } from '../page/generatePage.server'
+import { MAX_ADDRESS_LENGTH, pageAddress } from '../page/pageAddress'
 import { createLibraryIndex, ENTRY_ROOM, FEATURED_BOOK, neighboringRoom, PAGE_COUNT, WALLS } from './catalogue'
 
 const entry = `/room/${ENTRY_ROOM}`
@@ -35,8 +35,8 @@ Chercher un fragment         ${searchExample}` }
     case '/recherche': {
       const query = url.searchParams.get('q') ?? ''
       if (!query) return { body: `Chercher un fragment de ${FRAGMENT_LIMIT} caractères au maximum.\nExemple  ${searchExample}` }
-      const fragment = normalizeFragment(query.slice(0, FRAGMENT_LIMIT))
-      if (!/^[a-z ,.]+$/.test(fragment)) {
+      const fragment = normalizeFragment(query)
+      if (!fragment) {
         return { status: 400, body: 'Utilisez des lettres, des espaces, des virgules ou des points.' }
       }
       return { body: `Fragment trouvé « ${fragment} »\nLire la page  ${entry}/shelf/2/book/${FEATURED_BOOK}/page/${fragmentPageId(fragment)}` }
