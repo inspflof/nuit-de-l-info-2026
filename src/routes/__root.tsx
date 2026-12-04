@@ -9,6 +9,7 @@ import './SiteLayout.css'
 import './MissingPage.css'
 import { LibraryContent } from '../features/library/LibraryContent'
 import { LibraryScene } from '../features/library/LibraryScene'
+import { TransferMeter } from '../features/library/TransferMeter'
 import { ENTRY_ROOM } from '../features/library/catalogue'
 
 export const Route = createRootRoute({
@@ -41,6 +42,7 @@ function RootComponent() {
           </nav>
         </div>
       </header>
+      <TransferMeter />
       <LibraryContent />
     </RootDocument>
   )

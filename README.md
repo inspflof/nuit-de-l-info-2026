@@ -42,6 +42,12 @@ curl -fsS http://localhost:3000/terminal | bash -s -- http://localhost:3000
 
 Un appel direct à `curl http://localhost:3000/` affiche aussi l’accueil en texte brut. Un autre client peut demander ce format avec l’en-tête `Accept: text/plain` ou le paramètre `?format=text`.
 
+## Poids des pages
+
+Le bandeau affiche les octets transférés pour la page et le cumul de l’onglet. Il utilise les mesures du navigateur et conserve le cumul lors d’un rechargement. Une ressource servie depuis le cache sans transfert ajoute zéro octet. Dans le menu interactif, le compteur mesure les corps des réponses téléchargées après le lancement.
+
+Le plafond choisi est de **600 ko par page** avec le déploiement Nginx de production. Chaque page peut ainsi respecter la règle des deux tiers en restant sous le seuil, même si la précédente était plus légère. L’accueil charge uniquement les ressources nécessaires à son affichage. Le build vérifie le budget des ressources et contrôle la taille des réponses HTML sur les parcours principaux.
+
 ## Tests et compilation
 
 ```bash

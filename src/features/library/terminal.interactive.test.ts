@@ -42,6 +42,8 @@ it.skipIf(!hasPseudoTerminal)('parcourt la bibliothèque depuis une seule sessio
     expect(output).toContain('Les chambres du silence')
     expect(output).toContain('Page 1')
     expect(output).toContain('Page 2')
+    expect(output).toMatch(/Page [1-9]\d* octets \| Session [1-9]\d* octets/)
+    expect(output).toMatch(/Page 0 octets \| Session [1-9]\d* octets/)
     expect(output).toMatch(/\r?\ncafe de babel/)
     expect(output.match(/Fragment trouvé « cafe de babel »/g)).toHaveLength(2)
     expect(output.match(/1\. Entrer dans la bibliothèque/g)).toHaveLength(2)

@@ -200,3 +200,55 @@ describe('interactions de navigation', () => {
     expect(element('.leaf-content pre').textContent).toBe(initial)
   })
 })
+
+it('cumule les transferts de la session et remet la page à zéro lors de la navigation', async () => {
+  let receive = (_entries: PerformanceEntry[]) => {}
+  let pending: PerformanceEntry[] = []
+  const disconnect = vi.fn()
+
+  class TimingObserver {
+    static supportedEntryTypes = ['resource', 'navigation']
+    observe = vi.fn()
+    disconnect = disconnect
+
+    constructor(callback: (list: { getEntries: () => PerformanceEntry[] }) => void) {
+      receive = entries => callback({ getEntries: () => entries })
+    }
+
+    takeRecords() {
+      const queued = pending
+      pending = []
+      return queued
+    }
+  }
+
+  function timing(transferSize: number, startTime = performance.now()): PerformanceEntry {
+    return { transferSize, startTime } as PerformanceResourceTiming
+  }
+
+  const totals = () => [...element('.transfer-meter').querySelectorAll('strong')]
+    .map(node => node.textContent)
+  vi.stubGlobal('PerformanceObserver', TimingObserver)
+  try {
+    sessionStorage.setItem('babel-transferred-bytes', '2500')
+    const router = await start('/')
+    await act(async () => receive([timing(4000, 0), timing(1000), timing(0)]))
+    expect(totals()).toEqual(['5 ko', '7,5 ko', '600 ko'])
+
+    pending = [timing(500)]
+    await act(async () => router.navigate({ to: '/a-propos' }))
+    expect(totals()).toEqual(['0 ko', '8 ko', '600 ko'])
+
+    await act(async () => receive([timing(1100), timing(400, 0)]))
+    expect(totals()).toEqual(['1,1 ko', '9,5 ko', '600 ko'])
+
+    await act(async () => router.navigate({ to: '/a-propos', hash: 'contenu' }))
+    expect(totals()).toEqual(['1,1 ko', '9,5 ko', '600 ko'])
+
+    pending = [timing(100)]
+    await act(async () => window.dispatchEvent(new Event('pagehide')))
+    expect(sessionStorage.getItem('babel-transferred-bytes')).toBe('9600')
+  } finally {
+    sessionStorage.removeItem('babel-transferred-bytes')
+  }
+})

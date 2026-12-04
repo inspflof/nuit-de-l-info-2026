@@ -102,3 +102,19 @@
     min-height: 44px;
   }
 }
+
+.transfer-meter {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  padding: 0.45rem var(--gutter);
+  background: #17110c;
+  border-bottom: 1px solid var(--line);
+  color: var(--cream);
+  font: 0.75rem var(--mono);
+  font-variant-numeric: tabular-nums;
+}

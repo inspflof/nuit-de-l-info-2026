@@ -12,18 +12,27 @@ if ! { exec 3</dev/tty; } 2>/dev/null; then
 fi
 
 fetch() {
-  curl -sS --globoff --connect-timeout 10 --max-time 30 -H 'Accept: text/plain' "$@"
+  curl --write-out $'\n%{size_download}' -sS --globoff --connect-timeout 10 --max-time 30 -H 'Accept: text/plain' "$@"
 }
 
 home=/?format=menu
 history=()
+session_bytes=0
 if ! screen=$(fetch "$site$home"); then
   exit 1
 fi
 
+show_weight() {
+  local downloaded=${screen##*$'\n'}
+  screen=${screen%$'\n'*}
+  ((session_bytes += downloaded))
+  printf 'Page %d octets | Session %d octets\n' "$downloaded" "$session_bytes"
+}
+
 link_pattern='^(.*[^[:space:]])[[:blank:]]{2,}(/[^[:space:]]*)$'
 while true; do
   printf '\n'
+  show_weight
   links=()
   labels=()
   while IFS= read -r line; do
@@ -60,7 +69,7 @@ while true; do
           continue
         fi
         last=$(("${#history[@]}" - 1))
-        next_screen=${history[last]}
+        next_screen=${history[last]}$'\n0'
         unset 'history[last]'
         ;;
       a)
