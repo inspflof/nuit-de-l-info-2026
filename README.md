@@ -4,6 +4,12 @@
 
 Une bibliothèque interactive créée pour la Nuit de l’Info 2026 et inspirée de la nouvelle de Jorge Luis Borges. Explorez les galeries hexagonales, choisissez un volume et feuilletez ses pages. La recherche ouvre une page qui contient le fragment demandé.
 
+## Le lien avec le sujet national
+
+Dans la fiction de Borges, la bibliothèque paraît infinie à l’échelle humaine. Ses livres rassemblent toutes les combinaisons possibles d’un même alphabet. On pourrait donc y lire l’histoire entière de l’humanité, passée, présente et future.
+
+Notre bibliothèque interactive reprend cette idée pour aborder le musée des réussites de l’humanité. En explorant les galeries ou en cherchant un fragment, on peut imaginer les textes qui raconteraient les découvertes, les inventions et les aventures collectives de 2006 à 2046. [Sujet national de la Nuit de l’Info 2026](https://www.nuitdelinfo.com/materiel_communication/2026/sujets/LaNuitDeLInfo2026-Sujet-1-Musee-2026.pdf)
+
 ## Lancer le projet
 
 Utilisez Node.js 22.12 ou une version plus récente, puis installez les dépendances avec npm.
