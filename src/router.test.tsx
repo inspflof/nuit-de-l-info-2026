@@ -48,7 +48,7 @@ describe('navigation dans la bibliothèque', () => {
     const bookPath = '/room/r/shelf/s/book/b/page/'
     const readPage = async (id: string) => {
       const html = await renderRoute(bookPath + id)
-      return html.match(/<pre>([\s\S]*?)<\/pre>/)?.[1]
+      return html.match(/<pre\b[^>]*>([\s\S]*?)<\/pre>/)?.[1]
     }
 
     const page = await readPage('first')

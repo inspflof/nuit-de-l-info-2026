@@ -83,7 +83,7 @@ function RouteComponent() {
           </div>
           <div className="book-paper">
             <h2 className="eyebrow">Page / {shortId(pageId)}</h2>
-            <div className="page-scroll" role="region" aria-label="Texte de la page" tabIndex={0}><pre>{page}</pre></div>
+            <pre className="page-text">{page}</pre>
           </div>
         </div>
       </div>

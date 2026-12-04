@@ -66,13 +66,12 @@
   margin-bottom: 1rem;
 }
 
-.page-scroll {
-  overflow: auto;
-  padding-bottom: 0.5rem;
-}
-.page-scroll pre {
+.page-text {
   margin: 0;
+  padding-bottom: 0.5rem;
   font: 0.68rem/1.45 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 480px) {
