@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { LibraryScene, shortId } from '../../../../../../../../features/library/LibraryScene'
 import '../../../../../../../../features/page/Reading.css'
 import { OpenBook } from '../../../../../../../../features/page/OpenBook'
+import { pageAddress } from '../../../../../../../../features/page/pageAddress'
 
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz ,."
 const LINES = 40
@@ -60,7 +61,7 @@ export const Route = createFileRoute(
   '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId',
 )({
   loader: ({ params: { roomId, shelfId, bookId, pageId } }) =>
-    readPage({ data: `room=${roomId}|shelf=${shelfId}|book=${bookId}|page=${pageId}` }),
+    readPage({ data: pageAddress(roomId, shelfId, bookId, pageId) }),
   component: RouteComponent,
 })
 
