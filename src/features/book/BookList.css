@@ -51,7 +51,7 @@
   padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
-.featured-volume p:nth-child(2) {
+.featured-volume h2 {
   font-size: 2rem;
   font-style: italic;
   margin-block: 0.2rem;

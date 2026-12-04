@@ -10,15 +10,14 @@ export function shortId(id: string) {
   return id.slice(-8)
 }
 
-export function LibraryScene({ trail, plate, children, className = '' }: {
-  trail: ReactNode
-  plate?: string
+export function LibraryScene({ trail, children, className = '' }: {
+  trail?: ReactNode
   children: ReactNode
   className?: string
 }) {
   return (
     <section className={`scene ${className}`}>
-      <div className="scene-trail"><span>{trail}</span>{plate && <span className="scene-plate">{plate}</span>}</div>
+      {trail && <div className="scene-trail">{trail}</div>}
       {children}
     </section>
   )

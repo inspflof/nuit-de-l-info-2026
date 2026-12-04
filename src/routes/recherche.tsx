@@ -23,29 +23,21 @@ function SearchPage() {
   const pageId = isMatch ? fragmentPageId(fragment) : '128'
 
   return (
-    <LibraryScene trail="Babel / Index des fragments" plate="Planche 05 / La recherche">
+    <LibraryScene>
       <div className="editorial">
-        <p className="eyebrow">04 / Index des fragments</p>
-        <h1>Chercher dans l’infini</h1>
-        <p className="editorial-intro">Dans une bibliothèque qui contient tous les livres possibles,<br className="desktop-break" /> un fragment suffit pour trouver une adresse.</p>
+        <h1>Chercher un fragment</h1>
         <div className="editorial-columns">
           <section>
-            <h2 className="eyebrow">Fragment à rechercher</h2>
             <FragmentForm key={q} query={q} />
-            <p className="editorial-note">Lettres, espaces, virgules et points. Les accents sont ignorés.</p>
+            <p className="editorial-note">Les accents sont ignorés.</p>
           </section>
           <section>
-            <h2 className="eyebrow">{q ? 'Résultat de recherche' : 'Exemple de résultat'}</h2>
+            <h2 className="eyebrow">{q ? 'Résultat' : 'Exemple'}</h2>
             {q && !isMatch ? (
               <p className="editorial-note">Ce fragment est introuvable avec l’alphabet de la bibliothèque.</p>
             ) : (
               <>
-                <div className="volume-notice">
-                  <p className="eyebrow">Notice / Volume 17</p>
-                  <h3>Les chambres du silence</h3>
-                  <p className="eyebrow">Hex 7C42 / Mur 02 / Ét. 03 / Vol. 17</p>
-                  {isMatch && <p className="editorial-note">« {fragment} »</p>}
-                </div>
+                {isMatch && <p className="result-fragment">« {fragment} »</p>}
                 <Link to="/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId" params={{ roomId: ENTRY_ROOM, shelfId: '2', bookId: FEATURED_BOOK, pageId }} className="hex-button primary">
                   <span>{q ? 'Lire le fragment' : 'Ouvrir la page 128'} →</span>
                 </Link>

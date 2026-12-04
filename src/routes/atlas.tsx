@@ -9,7 +9,7 @@ export const Route = createFileRoute('/atlas')({
 
 function Atlas() {
   return (
-    <LibraryScene trail="Explorer / Atlas des galeries">
+    <LibraryScene>
       <RoomList rooms={Route.useLoaderData()} />
     </LibraryScene>
   )

@@ -13,11 +13,9 @@ function Home() {
   const randomRoom = Route.useLoaderData()
 
   return (
-    <LibraryScene trail="Babel / Atlas des galeries" plate="Planche 01 / Le seuil" className="home-scene">
+    <LibraryScene className="home-scene">
       <div className="home-intro">
-        <p className="eyebrow">Une fiction inspirée de Jorge Luis Borges</p>
         <h1>La Bibliothèque <em>de Babel</em></h1>
-        <p className="hero-quote">Quelque part dans l’infini, un livre contient ces mots.</p>
         <div className="hero-actions">
           <Link to="/room/$roomId" params={{ roomId: ENTRY_ROOM }} className="hex-button primary">
             <span>Entrer dans la bibliothèque</span>

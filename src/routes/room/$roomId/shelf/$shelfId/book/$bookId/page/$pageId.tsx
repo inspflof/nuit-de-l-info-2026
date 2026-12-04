@@ -80,16 +80,10 @@ function RouteComponent() {
   const pageLabel = fragmentFromPageId(pageId) ? 'Fragment' : numberLabel(pageId)
 
   return (
-    <LibraryScene plate="Planche 04 / Le livre ouvert" trail={<><Link to="/room/$roomId/shelf/$shelfId/book/$bookId" params={{ roomId, shelfId, bookId }}><span>Volume {shortId(bookId)}</span></Link> › Page {pageLabel}</>}>
+    <LibraryScene trail={<><Link to="/room/$roomId/shelf/$shelfId/book/$bookId" params={{ roomId, shelfId, bookId }}><span>Volume {shortId(bookId)}</span></Link></>}>
       <div className="scene-layout reading-layout">
         <div className="scene-copy">
-          <p className="eyebrow">03 / Salle de lecture</p>
           <h1>{bookId === FEATURED_BOOK ? <>Les chambres <em>du silence</em></> : <>Le livre <em>ouvert</em></>}</h1>
-          <dl className="volume-address">
-            <dt>Galerie</dt><dd>{shortId(roomId)}</dd>
-            <dt>Rayonnage</dt><dd>{shortId(shelfId)}</dd>
-            <dt>Volume</dt><dd>{shortId(bookId)}</dd>
-          </dl>
           <Link className="hex-button" to="/room/$roomId/shelf/$shelfId/book/$bookId" params={{ roomId, shelfId, bookId }}><span>← Retour au sommaire</span></Link>
         </div>
         <OpenBook bookId={bookId}>
