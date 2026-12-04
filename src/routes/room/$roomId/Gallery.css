@@ -14,3 +14,13 @@
   border: 1px solid var(--gold);
   background: repeating-linear-gradient(90deg, #70502d 0 2px, #2c2014 2px 4px);
 }
+
+.passage-legend {
+  margin-top: 0.2rem;
+  padding-top: 0;
+  border-top: 0;
+}
+.passage-legend span {
+  background: none;
+  border-style: dashed;
+}

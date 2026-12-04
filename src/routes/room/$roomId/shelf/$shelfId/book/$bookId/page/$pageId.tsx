@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto'
 import { LibraryScene, shortId } from '../../../../../../../../features/library/LibraryScene'
 import '../../../../../../../../features/page/Reading.css'
 import { OpenBook } from '../../../../../../../../features/page/OpenBook'
+import { fragmentFromPageId } from '../../../../../../../../features/page/fragment'
+import { FEATURED_BOOK, PAGE_COUNT, numberLabel } from '../../../../../../../../features/library/catalogue'
 import { pageAddress } from '../../../../../../../../features/page/pageAddress'
 
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz ,."
@@ -60,8 +62,12 @@ const readPage = createServerFn({ method: 'GET' })
 export const Route = createFileRoute(
   '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId',
 )({
-  loader: ({ params: { roomId, shelfId, bookId, pageId } }) =>
-    readPage({ data: pageAddress(roomId, shelfId, bookId, pageId) }),
+  loader: async ({ params: { roomId, shelfId, bookId, pageId } }) =>
+  {
+    const page = await readPage({ data: pageAddress(roomId, shelfId, bookId, pageId) })
+    const fragment = fragmentFromPageId(pageId)
+    return fragment + page.slice(fragment.length)
+  },
   component: RouteComponent,
 })
 
@@ -70,12 +76,15 @@ function RouteComponent() {
 
   const { roomId, shelfId, bookId, pageId } = Route.useParams()
 
+  const numericPage = /^[1-9]\d{0,2}$/.test(pageId) ? Number(pageId) : 0
+  const pageLabel = fragmentFromPageId(pageId) ? 'Fragment' : numberLabel(pageId)
+
   return (
-    <LibraryScene trail={<><Link to="/room/$roomId/shelf/$shelfId/book/$bookId" params={{ roomId, shelfId, bookId }}><span>Volume {shortId(bookId)}</span></Link> › Page {shortId(pageId)}</>}>
+    <LibraryScene plate="Planche 04 / Le livre ouvert" trail={<><Link to="/room/$roomId/shelf/$shelfId/book/$bookId" params={{ roomId, shelfId, bookId }}><span>Volume {shortId(bookId)}</span></Link> › Page {pageLabel}</>}>
       <div className="scene-layout reading-layout">
         <div className="scene-copy">
-          <p className="eyebrow">Salle de lecture</p>
-          <h1>Le livre <em>ouvert</em></h1>
+          <p className="eyebrow">03 / Salle de lecture</p>
+          <h1>{bookId === FEATURED_BOOK ? <>Les chambres <em>du silence</em></> : <>Le livre <em>ouvert</em></>}</h1>
           <dl className="volume-address">
             <dt>Galerie</dt><dd>{shortId(roomId)}</dd>
             <dt>Rayonnage</dt><dd>{shortId(shelfId)}</dd>
@@ -84,9 +93,16 @@ function RouteComponent() {
           <Link className="hex-button" to="/room/$roomId/shelf/$shelfId/book/$bookId" params={{ roomId, shelfId, bookId }}><span>← Retour au sommaire</span></Link>
         </div>
         <OpenBook bookId={bookId}>
-          <h2 className="eyebrow">Page / {shortId(pageId)}</h2>
+          <h2 className="eyebrow">Page / {pageLabel}</h2>
           <pre className="page-text">{page}</pre>
         </OpenBook>
+        {numericPage > 0 && numericPage <= PAGE_COUNT && (
+          <nav className="page-turn" aria-label="Pagination">
+            {numericPage > 1 && <Link className="hex-button" to="/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId" params={{ roomId, shelfId, bookId, pageId: String(numericPage - 1) }}><span>← Page précédente</span></Link>}
+            <span className="eyebrow">Page {numericPage} / {PAGE_COUNT}</span>
+            {numericPage < PAGE_COUNT && <Link className="hex-button" to="/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId" params={{ roomId, shelfId, bookId, pageId: String(numericPage + 1) }}><span>Page suivante →</span></Link>}
+          </nav>
+        )}
       </div>
     </LibraryScene>
   )

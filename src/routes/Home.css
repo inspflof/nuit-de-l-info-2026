@@ -38,10 +38,6 @@
   margin-top: 1.7rem;
 }
 
-.home-scene > .hexagons {
-  mask-image: radial-gradient(ellipse, transparent 37%, black 70%);
-}
-
 @media (max-width: 800px) {
   .scene.home-scene {
     min-height: 36rem;
@@ -55,5 +51,41 @@
   .hero-actions {
     flex-direction: column;
     align-items: center;
+  }
+}
+
+.scene.home-scene {
+  min-height: 49.8125rem;
+  background:
+    url("/maquette/seuil.png") center / 100% auto no-repeat,
+    radial-gradient(
+      ellipse at 50% 46%,
+      #302217 0%,
+      #21180f 45%,
+      transparent 76%
+    ),
+    var(--ink);
+}
+.home-intro {
+  padding-block: 3.5rem 5rem;
+}
+.home-intro h1 {
+  font-size: clamp(3.35rem, 7.7vw, 6.9rem);
+}
+.hero-actions {
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 800px) {
+  .scene.home-scene {
+    min-height: 40rem;
+    background-size:
+      auto 100%,
+      auto,
+      auto;
+  }
+}
+@media (max-width: 480px) {
+  .home-intro {
+    padding-block: 2rem;
   }
 }

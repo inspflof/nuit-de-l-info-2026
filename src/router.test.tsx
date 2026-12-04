@@ -23,25 +23,33 @@ async function renderRoute(path: string) {
 
 describe('navigation dans la bibliothèque', () => {
   it.each([
-    ['/', 'Galerie', '/room/'],
-    ['/room/r', 'Mur', '/room/r/shelf/'],
-    ['/room/r/shelf/s', 'Volume', '/room/r/shelf/s/book/'],
-    ['/room/r/shelf/s/book/b', 'Page', '/room/r/shelf/s/book/b/page/'],
-  ])('affiche les dix liens de %s', async (path, label, prefix) => {
+    ['/atlas', 'room-link', 50, '/room/'],
+    ['/room/r', 'wall-link', 4, '/room/r/shelf/'],
+    ['/room/r/shelf/s', 'book-spine', 160, '/room/r/shelf/s/book/'],
+    ['/room/r/shelf/s/book/b', 'page-link', 10, '/room/r/shelf/s/book/b/page/'],
+  ] as const)('affiche le catalogue de %s', async (path, className, count, prefix) => {
     const html = await renderRoute(path)
-    const links = [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
+    const links = [...html.matchAll(/<a\b([^>]+)>/g)]
+      .filter(([, attributes]) => attributes.includes(`class="${className}"`))
+      .map(([, attributes]) => /href="([^"]+)"/.exec(attributes)?.[1])
 
-    expect(links).toHaveLength(10)
-    expect(new Set(links.map(([, href]) => href)).size).toBe(10)
-
-    for (const [index, [, href, text]] of links.entries()) {
-      expect(href.startsWith(prefix)).toBe(true)
-      const id = href.slice(prefix.length)
-      expect(id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
-      expect(text).toBe(label === 'Galerie'
-        ? `${label} : ${id.slice(-8)}`
-        : `${label} ${String(index + 1).padStart(2, '0')}`)
+    expect(links).toHaveLength(count)
+    expect(new Set(links).size).toBe(count)
+    for (const [index, href] of links.entries()) {
+      if (className === 'room-link') {
+        expect(href).toMatch(/^\/room\/[0-9a-f-]{36}$/)
+      } else {
+        expect(href).toBe(prefix + (index + 1))
+      }
     }
+  })
+
+  it('ouvre une page qui contient le fragment recherché', async () => {
+    const search = await renderRoute('/recherche?q=%C3%89cho+des+mots')
+    const result = /href="([^"]*\/page\/fragment-[a-f0-9]+)"/.exec(search)
+    expect(result).not.toBeNull()
+    const html = await renderRoute(result![1])
+    expect(html).toMatch(/<pre[^>]*>echo des mots/)
   })
 
   it('affiche la page 404 et permet de revenir à l’accueil', async () => {

@@ -7,6 +7,8 @@ import '../styles/theme.css'
 import '../features/library/HexButton.css'
 import './SiteLayout.css'
 import './MissingPage.css'
+import { LibraryScene } from '../features/library/LibraryScene'
+import { ENTRY_ROOM } from '../features/library/catalogue'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -26,12 +28,14 @@ function RootComponent() {
       <header className="site-header">
         <div className="site-header-inner">
           <Link to="/" className="brand">
-            <span className="brand-mark" aria-hidden="true">⬡</span>
+            <img className="brand-mark" src="/maquette/sceau.png" width="36" height="38" alt="" />
             <span>La Bibliothèque de Babel<small>Archives de l’infini</small></span>
           </Link>
           <nav aria-label="Navigation principale">
             <Link to="/" activeOptions={{ exact: true, includeHash: true }}><span>Accueil</span></Link>
-            <Link to="/" hash="galeries" activeOptions={{ exact: true, includeHash: true }}><span>Explorer</span></Link>
+            <Link to="/room/$roomId" params={{ roomId: ENTRY_ROOM }} activeOptions={{ exact: false }}><span>Explorer</span></Link>
+            <Link to="/recherche" search={{ q: '' }}><span>Recherche</span></Link>
+            <Link to="/a-propos"><span>À propos</span></Link>
           </nav>
         </div>
       </header>
@@ -47,11 +51,14 @@ function RootComponent() {
 
 function MissingPage() {
   return (
-    <section className="missing-page">
-      <p className="eyebrow">Cote introuvable / 404</p>
-      <h1>Ce livre n’a jamais été écrit… <em>ou n’existe pas encore</em></h1>
-      <Link to="/" className="hex-button primary"><span>Revenir à l’accueil</span></Link>
-    </section>
+    <LibraryScene trail="Babel / Cote introuvable" plate="Planche 07 / Le livre vide">
+      <div className="missing-page">
+        <p className="eyebrow">Cote introuvable / 404</p>
+        <img src="/maquette/livre-vierge.png" width="470" height="284" alt="" />
+        <h1>Ce livre n’a jamais été écrit… <em>ou n’existe pas encore</em></h1>
+        <Link to="/" className="hex-button primary"><span>Revenir à l’accueil</span></Link>
+      </div>
+    </LibraryScene>
   )
 }
 

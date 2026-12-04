@@ -55,3 +55,36 @@
     max-width: 34ch;
   }
 }
+
+.scene-trail {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.scene-plate {
+  flex-shrink: 0;
+}
+
+@media (min-width: 801px) {
+  .scene {
+    min-height: 49.8125rem;
+  }
+
+  .scene-copy {
+    padding-inline-start: 1.2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .scene-plate {
+    display: none;
+  }
+}
+
+@media (min-width: 1000px) {
+  .scene-layout:not(.reading-layout) {
+    --scene-columns: minmax(0, 0.8fr) minmax(0, 1.9fr);
+  }
+}

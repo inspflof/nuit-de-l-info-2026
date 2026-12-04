@@ -11,3 +11,20 @@
   font-size: clamp(2.5rem, 6vw, 5rem);
   line-height: 0.95;
 }
+
+.missing-page img {
+  width: min(100%, 470px);
+  height: auto;
+}
+.missing-page {
+  padding: 2rem 0;
+  gap: 1.25rem;
+}
+.missing-page h1 {
+  font-size: clamp(2.5rem, 4vw, 3.55rem);
+}
+
+.missing-page {
+  background: url("/maquette/orbites.png") center 2% / min(100%, 700px) auto
+    no-repeat;
+}

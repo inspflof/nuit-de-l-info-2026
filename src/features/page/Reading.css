@@ -40,11 +40,6 @@
   background: linear-gradient(90deg, #e1cc9e, #f1e2bb 80%, #b89a65);
   border-radius: 0.4rem 0.15rem 0 0.35rem;
 }
-.book-frontispiece .hexagons {
-  width: 65%;
-  color: #876739;
-  --hex-fill: #ead9af;
-}
 .book-frontispiece .eyebrow,
 .book-paper .eyebrow {
   color: #684f30;
@@ -82,8 +77,80 @@
     min-height: 12rem;
     gap: 4rem;
   }
-  .book-frontispiece .hexagons {
-    top: 46%;
-    width: 5rem;
+}
+
+.book-frontispiece {
+  align-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+}
+.frontispiece-art {
+  width: min(100%, 254px);
+  height: auto;
+  margin-block: 1.2rem;
+}
+.page-turn {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem 1.2rem;
+  flex-wrap: wrap;
+}
+.page-picker {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  font: 0.8rem var(--mono);
+}
+.page-picker select {
+  font: inherit;
+  background: #e6d3ac;
+  color: #322215;
+  border: 1px solid #a68a5e;
+  padding: 0.5rem;
+}
+@media (max-width: 800px) {
+  .page-turn {
+    grid-column: 1;
+  }
+}
+
+.reading-layout .scene-copy h1 {
+  font-size: clamp(2.8rem, 4.1vw, 3.65rem);
+}
+.page-text {
+  word-break: break-all;
+}
+
+@media (min-width: 1000px) {
+  .reading-layout {
+    align-items: start;
+    gap: 1.5rem 3.2rem;
+  }
+  .reading-layout .scene-copy {
+    padding-top: 3.4rem;
+  }
+  .open-book {
+    min-height: min(52vw, 47.25rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: url("/maquette/reliure.png") center / 100% 100% no-repeat;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .book-frontispiece,
+  .book-paper {
+    background: none;
+    box-shadow: none;
+    padding: 3.3rem clamp(1.6rem, 3.8vw, 3.5rem) 2.5rem;
+  }
+  .book-paper {
+    container-type: inline-size;
+    padding-inline: clamp(1.25rem, 2.5vw, 2.1rem);
+  }
+  .page-text {
+    font-size: min(0.63rem, 1.78cqi);
+    line-height: 1.85;
   }
 }

@@ -10,6 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as AtlasRouteImport } from './routes/atlas'
+import { Route as RechercheRouteImport } from './routes/recherche'
 import { Route as RoomRoomIdIndexRouteImport } from './routes/room/$roomId/index'
 import { Route as RoomRoomIdShelfShelfIdIndexRouteImport } from './routes/room/$roomId/shelf/$shelfId/index'
 import { Route as RoomRoomIdShelfShelfIdBookBookIdIndexRouteImport } from './routes/room/$roomId/shelf/$shelfId/book/$bookId/index'
@@ -18,6 +21,21 @@ import { Route as RoomRoomIdShelfShelfIdBookBookIdPagePageIdRouteImport } from '
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AProposRoute = AProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtlasRoute = AtlasRouteImport.update({
+  id: '/atlas',
+  path: '/atlas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RechercheRoute = RechercheRouteImport.update({
+  id: '/recherche',
+  path: '/recherche',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RoomRoomIdIndexRoute = RoomRoomIdIndexRouteImport.update({
@@ -46,6 +64,9 @@ const RoomRoomIdShelfShelfIdBookBookIdPagePageIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/atlas': typeof AtlasRoute
+  '/recherche': typeof RechercheRoute
   '/room/$roomId/': typeof RoomRoomIdIndexRoute
   '/room/$roomId/shelf/$shelfId/': typeof RoomRoomIdShelfShelfIdIndexRoute
   '/room/$roomId/shelf/$shelfId/book/$bookId/': typeof RoomRoomIdShelfShelfIdBookBookIdIndexRoute
@@ -53,6 +74,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/atlas': typeof AtlasRoute
+  '/recherche': typeof RechercheRoute
   '/room/$roomId': typeof RoomRoomIdIndexRoute
   '/room/$roomId/shelf/$shelfId': typeof RoomRoomIdShelfShelfIdIndexRoute
   '/room/$roomId/shelf/$shelfId/book/$bookId': typeof RoomRoomIdShelfShelfIdBookBookIdIndexRoute
@@ -61,6 +85,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/atlas': typeof AtlasRoute
+  '/recherche': typeof RechercheRoute
   '/room/$roomId/': typeof RoomRoomIdIndexRoute
   '/room/$roomId/shelf/$shelfId/': typeof RoomRoomIdShelfShelfIdIndexRoute
   '/room/$roomId/shelf/$shelfId/book/$bookId/': typeof RoomRoomIdShelfShelfIdBookBookIdIndexRoute
@@ -70,6 +97,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/a-propos'
+    | '/atlas'
+    | '/recherche'
     | '/room/$roomId/'
     | '/room/$roomId/shelf/$shelfId/'
     | '/room/$roomId/shelf/$shelfId/book/$bookId/'
@@ -77,6 +107,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/a-propos'
+    | '/atlas'
+    | '/recherche'
     | '/room/$roomId'
     | '/room/$roomId/shelf/$shelfId'
     | '/room/$roomId/shelf/$shelfId/book/$bookId'
@@ -84,6 +117,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/a-propos'
+    | '/atlas'
+    | '/recherche'
     | '/room/$roomId/'
     | '/room/$roomId/shelf/$shelfId/'
     | '/room/$roomId/shelf/$shelfId/book/$bookId/'
@@ -92,6 +128,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AProposRoute: typeof AProposRoute
+  AtlasRoute: typeof AtlasRoute
+  RechercheRoute: typeof RechercheRoute
   RoomRoomIdIndexRoute: typeof RoomRoomIdIndexRoute
   RoomRoomIdShelfShelfIdIndexRoute: typeof RoomRoomIdShelfShelfIdIndexRoute
   RoomRoomIdShelfShelfIdBookBookIdIndexRoute: typeof RoomRoomIdShelfShelfIdBookBookIdIndexRoute
@@ -105,6 +144,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/a-propos': {
+      id: '/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof AProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atlas': {
+      id: '/atlas'
+      path: '/atlas'
+      fullPath: '/atlas'
+      preLoaderRoute: typeof AtlasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recherche': {
+      id: '/recherche'
+      path: '/recherche'
+      fullPath: '/recherche'
+      preLoaderRoute: typeof RechercheRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/room/$roomId/': {
@@ -140,6 +200,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AProposRoute: AProposRoute,
+  AtlasRoute: AtlasRoute,
+  RechercheRoute: RechercheRoute,
   RoomRoomIdIndexRoute: RoomRoomIdIndexRoute,
   RoomRoomIdShelfShelfIdIndexRoute: RoomRoomIdShelfShelfIdIndexRoute,
   RoomRoomIdShelfShelfIdBookBookIdIndexRoute:

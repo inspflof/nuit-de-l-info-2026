@@ -1,35 +1,33 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import RoomList from '../features/room/RoomList'
-import { createLibraryIndex, Hexagons, LibraryScene } from '../features/library/LibraryScene'
+import { LibraryScene } from '../features/library/LibraryScene'
+import { ENTRY_ROOM } from '../features/library/catalogue'
+import { FragmentForm } from '../features/page/FragmentForm'
 import './Home.css'
 
 export const Route = createFileRoute('/')({
-  loader: createLibraryIndex,
+  loader: () => crypto.randomUUID().slice(-4),
   component: Home,
 })
 
 function Home() {
-  const rooms = Route.useLoaderData()
+  const randomRoom = Route.useLoaderData()
 
   return (
-    <>
-      <LibraryScene trail="Babel / Atlas des galeries" className="home-scene">
-        <Hexagons />
-        <div className="home-intro">
-          <p className="eyebrow">Une fiction inspirée de Jorge Luis Borges</p>
-          <h1>La Bibliothèque <em>de Babel</em></h1>
-          <p className="hero-quote">Quelque part dans l’infini, un livre contient ces mots.</p>
-          <div className="hero-actions">
-            <Link to="/room/$roomId" params={{ roomId: rooms[0] }} className="hex-button primary">
-              <span>Entrer dans la bibliothèque</span>
-            </Link>
-            <Link to="/room/$roomId/shelf/$shelfId" params={{ roomId: rooms[1], shelfId: rooms[2] }} className="hex-button">
-              <span>Explorer au hasard&nbsp; ↗</span>
-            </Link>
-          </div>
+    <LibraryScene trail="Babel / Atlas des galeries" plate="Planche 01 / Le seuil" className="home-scene">
+      <div className="home-intro">
+        <p className="eyebrow">Une fiction inspirée de Jorge Luis Borges</p>
+        <h1>La Bibliothèque <em>de Babel</em></h1>
+        <p className="hero-quote">Quelque part dans l’infini, un livre contient ces mots.</p>
+        <div className="hero-actions">
+          <Link to="/room/$roomId" params={{ roomId: ENTRY_ROOM }} className="hex-button primary">
+            <span>Entrer dans la bibliothèque</span>
+          </Link>
+          <Link to="/room/$roomId" params={{ roomId: randomRoom }} className="hex-button">
+            <span>Explorer au hasard&nbsp; ↗</span>
+          </Link>
         </div>
-      </LibraryScene>
-      <RoomList rooms={rooms} />
-    </>
+        <FragmentForm />
+      </div>
+    </LibraryScene>
   )
 }

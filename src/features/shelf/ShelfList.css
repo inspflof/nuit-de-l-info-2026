@@ -1,68 +1,57 @@
 .gallery-plan {
   position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  min-height: 34rem;
+  min-width: 0;
+  aspect-ratio: 880 / 692;
 }
-.gallery-plan .hexagons {
-  width: 96%;
-  aspect-ratio: 1.35;
+.gallery-plan img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.plan-address {
+.plan-address,
+.wall-link,
+.plan-passage {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  white-space: nowrap;
-}
-.plan-links {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem clamp(4.5rem, 17vw, 17rem);
-  width: min(92%, 41rem);
-  margin-inline: auto;
-}
-.wall-link {
   display: grid;
   place-items: center;
-  min-height: 2.65rem;
-  padding: 0.55rem 0.25rem;
-  background:
-    linear-gradient(#1b140dd9, #24180fe8),
-    repeating-linear-gradient(90deg, #866037 0 5px, #382618 5px 8px);
-  border: 1px solid #77563b;
-  font: 0.72rem var(--mono);
+  font: clamp(0.58rem, 1.1vw, 0.75rem) var(--mono);
   text-transform: uppercase;
-  white-space: nowrap;
 }
+.plan-address {
+  top: 62%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.wall-link {
+  top: 16.2%;
+  left: 66.8%;
+  width: 18.6%;
+  height: 34.5%;
+  color: var(--cream);
+}
+.wall-link[data-wall="2"],
+.wall-link[data-wall="3"] {
+  top: 49.3%;
+}
+.wall-link[data-wall="3"],
+.wall-link[data-wall="4"] {
+  left: 14.5%;
+}
+.plan-passage {
+  left: 38%;
+  width: 24%;
+  height: 14%;
+}
+.plan-passage.north {
+  top: 2%;
+}
+.plan-passage.south {
+  bottom: 1%;
+}
+.plan-passage:hover,
 .wall-link:hover,
 .wall-link:focus-visible {
-  border-color: var(--gold);
   color: var(--gold);
-  background-color: #3a2818;
-}
-
-@media (max-width: 800px) {
-  .gallery-plan {
-    min-height: 22rem;
-  }
-}
-
-@media (min-width: 801px) {
-  .wall-link:nth-child(1),
-  .wall-link:nth-child(9) {
-    transform: translateX(16%);
-  }
-  .wall-link:nth-child(2),
-  .wall-link:nth-child(10) {
-    transform: translateX(-16%);
-  }
-  .wall-link:nth-child(5) {
-    transform: translateX(-15%);
-  }
-  .wall-link:nth-child(6) {
-    transform: translateX(15%);
-  }
+  background: #c9a24d18;
+  box-shadow: inset 0 0 0 1px #c9a24d9e;
 }

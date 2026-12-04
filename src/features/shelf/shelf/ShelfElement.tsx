@@ -9,6 +9,7 @@ export default function ShelfElement({ roomId, shelfId, index }: {
   return (
     <Link
       className="wall-link"
+      data-wall={shelfId}
       to="/room/$roomId/shelf/$shelfId"
       params={{ roomId, shelfId }}
       aria-label={`Rayonnage ${index + 1}, cote ${shortId(shelfId)}`}

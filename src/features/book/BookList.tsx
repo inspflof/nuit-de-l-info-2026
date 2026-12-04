@@ -1,16 +1,36 @@
-import BookElement from './components/BookElement'
+import { Link } from '@tanstack/react-router'
+import shelfArt from './shelfArt.json'
 import './BookList.css'
 
-export default function BookList({ roomId, shelfId, books }: {
+export default function BookList({ roomId, shelfId }: {
   roomId: string
   shelfId: string
-  books: string[]
 }) {
   return (
-    <div className="bookcase" aria-label="Volumes du rayonnage">
-      {books.map((bookId, index) => (
-        <BookElement key={bookId} roomId={roomId} shelfId={shelfId} bookId={bookId} index={index} />
-      ))}
+    <div className="shelf-scroll">
+      <div className="bookcase" aria-label="Volumes du rayonnage">
+        <img src="/maquette/rayonnages.png" width="894" height="621" alt="" />
+        {shelfArt.map(({ top, spines }, row) => (
+          <div className="bookcase-row" key={top} style={{ top: `${top}%` }}>
+            <span className="bookcase-number" aria-hidden="true">0{row + 1}</span>
+            {spines.map(({ title, left, width }, column) => {
+              const bookId = String(row * 32 + column + 1)
+              return (
+                <Link
+                  key={bookId}
+                  to="/room/$roomId/shelf/$shelfId/book/$bookId"
+                  params={{ roomId, shelfId, bookId }}
+                  className="book-spine"
+                  style={{ left: `${left}%`, width: `${width}%` }}
+                  aria-label={`Étagère ${row + 1}, volume ${column + 1} · ${title}`}
+                >
+                  {title}
+                </Link>
+              )
+            })}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
