@@ -1,3 +1,5 @@
+import { v7 as uuidv7 } from 'uuid'
+
 export const PAGE_COUNT = 410
 export const FEATURED_BOOK = '81'
 export const ENTRY_ROOM = '7c42'
@@ -13,4 +15,8 @@ export function neighboringRoom(roomId: string, direction: -1 | 1) {
   return ((Number.parseInt(roomId, 16) + direction + 65536) % 65536)
     .toString(16)
     .padStart(4, '0')
+}
+
+export function createLibraryIndex() {
+  return Array.from({ length: 50 }, () => uuidv7())
 }

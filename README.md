@@ -15,6 +15,18 @@ npm run dev
 
 Ouvrez l’adresse affichée par Vite, généralement `http://localhost:3000`.
 
+## Explorer depuis un terminal
+
+Lancez le menu interactif dans votre terminal avec Bash et `curl`.
+
+```bash
+curl -fsS http://localhost:3000/terminal | bash -s -- http://localhost:3000
+```
+
+Entrez le numéro d’une option puis appuyez sur Entrée pour parcourir les galeries, ouvrir un volume et feuilleter ses pages. Tapez `s` pour chercher un fragment, `r` pour revenir en arrière, `a` pour revenir à l’accueil ou `q` pour quitter.
+
+Un appel direct à `curl http://localhost:3000/` affiche aussi l’accueil en texte brut. Un autre client peut demander ce format avec l’en-tête `Accept: text/plain` ou le paramètre `?format=text`.
+
 ## Tests et compilation
 
 ```bash
