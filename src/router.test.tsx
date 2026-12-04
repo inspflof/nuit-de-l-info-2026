@@ -44,6 +44,13 @@ describe('navigation dans la bibliothèque', () => {
     }
   })
 
+  it('affiche la page 404 et permet de revenir à l’accueil', async () => {
+    const html = await renderRoute('/cote-introuvable')
+
+    expect(html).toContain('Cote introuvable / 404')
+    expect(html).toMatch(/href="\/"[^>]*><span>Revenir à l’accueil<\/span>/)
+  })
+
   it('refuse une adresse de lecture trop longue', async () => {
     const pageId = 'a'.repeat(1025)
     const html = await renderRoute(`/room/r/shelf/s/book/b/page/${pageId}`)
