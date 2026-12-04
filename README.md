@@ -41,6 +41,14 @@ docker compose down
 
 Nginx sert les fichiers statiques et transmet les routes et les appels serveur à TanStack Start. Seul le port de Nginx est publié. Pour une mise en ligne en HTTPS, place ce service derrière un frontal TLS ou configure un certificat dans Nginx.
 
+### Déployer dans Dokploy
+
+1. Crée un service **Docker Compose** depuis le dépôt et sélectionne `compose.yaml` à sa racine.
+2. Dans **Domains**, associe ton domaine au service `nginx` avec le port interne `80`. Active HTTPS si le domaine est configuré pour cela.
+3. Déploie le service et vérifie que les conteneurs `app` et `nginx` sont tous deux démarrés.
+
+Les deux services partagent le réseau Compose `backend`. Nginx y contacte TanStack Start à l’adresse `babel-app:3000`. Dokploy peut ajouter son réseau Traefik à Nginx pour le domaine. Si le port hôte `8080` est déjà occupé, choisis un autre `BABEL_PORT` dans les variables du projet. Le port du domaine reste `80`.
+
 ## Organisation du code
 
 - `src/routes` contient les écrans et leurs adresses.
