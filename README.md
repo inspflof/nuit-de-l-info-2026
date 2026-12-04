@@ -17,13 +17,28 @@ Ouvrez l’adresse affichée par Vite, généralement `http://localhost:3000`.
 
 ## Explorer depuis un terminal
 
-Lancez le menu interactif dans votre terminal avec Bash et `curl`.
+Lancez le menu interactif avec Bash et `curl`. Une seule commande ouvre la session.
+
+Après déploiement de cette version sur le site public, utilisez cette commande.
+
+```bash
+curl -fsS https://babel-library.flogu.freeddns.org/terminal | bash -s -- https://babel-library.flogu.freeddns.org
+```
+
+En local, démarrez le site avec `npm run dev`, puis ouvrez le menu dans un autre terminal.
 
 ```bash
 curl -fsS http://localhost:3000/terminal | bash -s -- http://localhost:3000
 ```
 
-Entrez le numéro d’une option puis appuyez sur Entrée pour parcourir les galeries, ouvrir un volume et feuilleter ses pages. Tapez `s` pour chercher un fragment, `r` pour revenir en arrière, `a` pour revenir à l’accueil ou `q` pour quitter.
+À chaque écran, saisissez le numéro de l’option voulue, puis appuyez sur Entrée. Depuis l’accueil, choisissez `1` pour entrer dans la bibliothèque. Choisissez ensuite un mur, un volume, puis la première page. En bas du texte, choisissez « Page suivante » pour continuer à lire.
+
+| Touche | Action |
+| --- | --- |
+| `s` | Chercher un fragment. Saisissez par exemple `Café de Babel`, puis choisissez « Lire la page ». |
+| `r` | Revenir à l’écran précédent. |
+| `a` | Revenir à l’accueil. |
+| `q` | Quitter la session. |
 
 Un appel direct à `curl http://localhost:3000/` affiche aussi l’accueil en texte brut. Un autre client peut demander ce format avec l’en-tête `Accept: text/plain` ou le paramètre `?format=text`.
 
