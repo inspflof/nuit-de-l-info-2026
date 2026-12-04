@@ -1,0 +1,119 @@
+.leaf-animation {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-paper:has(.leaf-animation) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .leaf-animation {
+    --turn-duration: 660ms;
+    --turn-easing: cubic-bezier(0.42, 0, 0.26, 1);
+    --turn-angle: -177deg;
+    display: block;
+    position: absolute;
+    inset: 0.45rem 0.45rem 0.65rem 0;
+    pointer-events: none;
+    perspective: 130rem;
+    perspective-origin: 28% 50%;
+  }
+
+  .turning-page[data-turn="backward"] .leaf-content {
+    opacity: 0;
+  }
+
+  .leaf-underlay,
+  .leaf-front,
+  .leaf-back {
+    position: absolute;
+    inset: 0;
+    padding: var(--paper-padding);
+    border-radius: 0 1.5% 1.5% 0 / 0 2% 2% 0;
+  }
+
+  .leaf-label {
+    margin-bottom: 1rem;
+  }
+
+  .leaf-shadow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #5a392b59, #5a392b0d 48%, transparent 85%);
+    animation: leaf-shadow var(--turn-duration) ease both;
+  }
+
+  .turning-sheet {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    animation: turn-leaf var(--turn-duration) var(--turn-easing) both;
+  }
+
+  .turning-page[data-turn="backward"] :is(.turning-sheet, .leaf-back) {
+    animation-direction: reverse;
+  }
+
+  .leaf-front,
+  .leaf-back {
+    overflow: hidden;
+    backface-visibility: hidden;
+    box-shadow: inset 1px 0 #9e8058, inset -1px 0 #ac9068;
+  }
+
+  .leaf-front {
+    transform: translateZ(0.2px);
+    background: linear-gradient(90deg, #bba67e, #e0d3b5 7%, #e0d3b5 93%, #cbb892);
+  }
+
+  .leaf-back {
+    transform: rotateY(180deg) translateZ(0.2px);
+    animation: settle-verso var(--turn-duration) ease both;
+    background: linear-gradient(90deg, #c0aa7f, #dfcfac 12%, #ddccab 88%, #ac936e);
+  }
+
+  .leaf-underlay {
+    background: #e0d3b5;
+  }
+
+  @media (max-width: 480px) {
+    .leaf-animation {
+      --turn-angle: -94deg;
+      --turn-duration: 480ms;
+      perspective: 85rem;
+    }
+  }
+}
+
+@keyframes turn-leaf {
+  from {
+    transform: rotateY(0);
+  }
+  to {
+    transform: rotateY(var(--turn-angle));
+  }
+}
+
+@keyframes settle-verso {
+  0%, 85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes leaf-shadow {
+  0%, 100% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 1;
+  }
+}
+
+.leaf-content h2 {
+  scroll-margin-block-start: 2.5rem;
+}

@@ -55,3 +55,9 @@
   background: #c9a24d18;
   box-shadow: inset 0 0 0 1px #c9a24d9e;
 }
+
+.plan-passage:focus-visible {
+  color: var(--gold);
+  background: #c9a24d18;
+  box-shadow: inset 0 0 0 1px #c9a24d9e;
+}

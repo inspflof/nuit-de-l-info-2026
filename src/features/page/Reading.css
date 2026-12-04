@@ -15,8 +15,9 @@
 }
 .book-frontispiece,
 .book-paper {
+  --paper-padding: clamp(1rem, 3vw, 2rem);
   min-width: 0;
-  padding: clamp(1rem, 3vw, 2rem);
+  padding: var(--paper-padding);
   box-shadow: inset 0 0 1.2rem #8c622d45;
 }
 .book-frontispiece {
@@ -131,11 +132,11 @@
   .book-paper {
     background: none;
     box-shadow: none;
-    padding: 3.3rem clamp(1.6rem, 3.8vw, 3.5rem) 2.5rem;
+    --paper-padding: 3.3rem clamp(1.6rem, 3.8vw, 3.5rem) 2.5rem;
   }
   .book-paper {
     container-type: inline-size;
-    padding-inline: clamp(1.25rem, 2.5vw, 2.1rem);
+    --paper-padding: 3.3rem clamp(1.25rem, 2.5vw, 2.1rem) 2.5rem;
   }
   .page-text {
     font-size: min(0.63rem, 1.78cqi);
