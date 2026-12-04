@@ -1,26 +1,9 @@
 services:
-  app:
-    build:
-      context: .
-      target: app
-    networks:
-      backend:
-        aliases:
-          - babel-app
-    init: true
-    restart: unless-stopped
-
   nginx:
     build:
       context: .
       target: nginx
-    depends_on:
-      - app
-    networks:
-      - backend
+    init: true
     ports:
       - "${BABEL_PORT:-8080}:8080"
     restart: unless-stopped
-
-networks:
-  backend:

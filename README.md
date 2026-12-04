@@ -1,5 +1,7 @@
 # La Bibliothèque de Babel
 
+[Explorer la bibliothèque en ligne](https://babel-library.flogu.freeddns.org/)
+
 Une bibliothèque interactive créée pour la Nuit de l’Info 2026 et inspirée de la nouvelle de Jorge Luis Borges. Explore les galeries hexagonales, choisis un volume et feuillette ses pages. La recherche ouvre une page qui contient le fragment demandé.
 
 ## Lancer le projet
@@ -26,7 +28,7 @@ Le rapport de couverture est écrit dans `coverage/lcov.info`. Pour prévisualis
 
 ## Déployer avec Docker et Nginx
 
-Avec Docker et le plugin Compose, construis et démarre les deux services.
+Avec Docker et le plugin Compose, construis et démarre le service.
 
 ```bash
 docker compose up --build -d
@@ -39,15 +41,15 @@ docker compose logs -f
 docker compose down
 ```
 
-Nginx sert les fichiers statiques et transmet les routes et les appels serveur à TanStack Start. Seul le port de Nginx est publié. Pour une mise en ligne en HTTPS, place ce service derrière un frontal TLS ou configure un certificat dans Nginx.
+Le conteneur lance Nginx et TanStack Start. Nginx sert les fichiers statiques et transmet les autres requêtes au serveur Node qui écoute sur `127.0.0.1:3000` dans le même conteneur. Pour une mise en ligne en HTTPS, place ce service derrière un frontal TLS ou configure un certificat dans Nginx.
 
 ### Déployer dans Dokploy
 
 1. Crée un service **Docker Compose** depuis le dépôt et sélectionne `compose.yaml` à sa racine.
 2. Dans **Domains**, associe ton domaine au service `nginx` avec le port interne `8080`. Active HTTPS si le domaine est configuré pour cela.
-3. Déploie le service et vérifie que les conteneurs `app` et `nginx` sont tous deux démarrés.
+3. Déploie le service, puis vérifie que l’accueil et une page de livre s’ouvrent depuis ton domaine.
 
-Les deux services partagent le réseau Compose `backend`. Nginx y contacte TanStack Start à l’adresse `babel-app:3000`. Dokploy peut ajouter son réseau Traefik à Nginx pour le domaine. Si le port hôte `8080` est déjà occupé, choisis un autre `BABEL_PORT` dans les variables du projet. Le port interne du domaine reste `8080`, même si tu changes le port hôte.
+Si le port hôte `8080` est déjà occupé, choisis un autre `BABEL_PORT` dans les variables du projet. Le port interne du domaine reste `8080`, même si tu changes le port hôte.
 
 ## Organisation du code
 
