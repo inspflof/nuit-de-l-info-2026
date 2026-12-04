@@ -21,10 +21,14 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist/server ./dist/server
 COPY --from=build /app/dist/client /usr/share/nginx/html
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker/start.sh ./start.sh
 
 RUN chown -R 101:101 /app /usr/share/nginx/html
 
 USER 101:101
 EXPOSE 8080
 
-CMD ["sh", "-c", "node node_modules/srvx/bin/srvx.mjs serve --prod --host 127.0.0.1 --port 3000 --entry ./dist/server/server.js & exec nginx -g 'daemon off;'"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
+  CMD ["wget", "-q", "-T", "3", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+
+CMD ["/bin/sh", "/app/start.sh"]

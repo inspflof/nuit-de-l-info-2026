@@ -43,6 +43,8 @@ docker compose down
 
 Le conteneur lance Nginx et TanStack Start. Nginx sert les fichiers statiques et transmet les autres requêtes au serveur Node qui écoute sur `127.0.0.1:3000` dans le même conteneur. Pour une mise en ligne en HTTPS, placez ce service derrière un frontal TLS ou configurez un certificat dans Nginx.
 
+Le contrôle de santé vérifie que l’accueil répond via Nginx. Si Nginx ou Node.js s’arrête, le conteneur s’arrête aussi et la politique de redémarrage Compose relance les deux processus.
+
 ### Déployer dans Dokploy
 
 1. Créez un service **Docker Compose** depuis le dépôt et sélectionnez `compose.yaml` à sa racine.
