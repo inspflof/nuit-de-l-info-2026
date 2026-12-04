@@ -2,18 +2,18 @@
 
 [Explorer la bibliothèque en ligne](https://babel-library.flogu.freeddns.org/)
 
-Une bibliothèque interactive créée pour la Nuit de l’Info 2026 et inspirée de la nouvelle de Jorge Luis Borges. Explore les galeries hexagonales, choisis un volume et feuillette ses pages. La recherche ouvre une page qui contient le fragment demandé.
+Une bibliothèque interactive créée pour la Nuit de l’Info 2026 et inspirée de la nouvelle de Jorge Luis Borges. Explorez les galeries hexagonales, choisissez un volume et feuilletez ses pages. La recherche ouvre une page qui contient le fragment demandé.
 
 ## Lancer le projet
 
-Utilise Node.js 22.12 ou une version plus récente, puis installe les dépendances avec npm.
+Utilisez Node.js 22.12 ou une version plus récente, puis installez les dépendances avec npm.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Ouvre l’adresse affichée par Vite, généralement `http://localhost:3000`.
+Ouvrez l’adresse affichée par Vite, généralement `http://localhost:3000`.
 
 ## Tests et compilation
 
@@ -24,32 +24,32 @@ npx tsc --noEmit
 npm run build
 ```
 
-Le rapport de couverture est écrit dans `coverage/lcov.info`. Pour prévisualiser le build, lance `npx vite preview` après la compilation.
+Le rapport de couverture est écrit dans `coverage/lcov.info`. Pour prévisualiser le build, lancez `npx vite preview` après la compilation.
 
 ## Déployer avec Docker et Nginx
 
-Avec Docker et le plugin Compose, construis et démarre le service.
+Avec Docker et le plugin Compose, construisez et démarrez le service.
 
 ```bash
 docker compose up --build -d
 ```
 
-Ouvre `http://localhost:8080`. La variable `BABEL_PORT` permet de choisir un autre port sur la machine hôte.
+Ouvrez `http://localhost:8080`. La variable `BABEL_PORT` permet de choisir un autre port sur la machine hôte.
 
 ```bash
 docker compose logs -f
 docker compose down
 ```
 
-Le conteneur lance Nginx et TanStack Start. Nginx sert les fichiers statiques et transmet les autres requêtes au serveur Node qui écoute sur `127.0.0.1:3000` dans le même conteneur. Pour une mise en ligne en HTTPS, place ce service derrière un frontal TLS ou configure un certificat dans Nginx.
+Le conteneur lance Nginx et TanStack Start. Nginx sert les fichiers statiques et transmet les autres requêtes au serveur Node qui écoute sur `127.0.0.1:3000` dans le même conteneur. Pour une mise en ligne en HTTPS, placez ce service derrière un frontal TLS ou configurez un certificat dans Nginx.
 
 ### Déployer dans Dokploy
 
-1. Crée un service **Docker Compose** depuis le dépôt et sélectionne `compose.yaml` à sa racine.
-2. Dans **Domains**, associe ton domaine au service `nginx` avec le port interne `8080`. Active HTTPS si le domaine est configuré pour cela.
-3. Déploie le service, puis vérifie que l’accueil et une page de livre s’ouvrent depuis ton domaine.
+1. Créez un service **Docker Compose** depuis le dépôt et sélectionnez `compose.yaml` à sa racine.
+2. Dans **Domains**, associez votre domaine au service `nginx` avec le port interne `8080`. Activez HTTPS si le domaine est configuré pour cela.
+3. Déployez le service, puis vérifiez que l’accueil et une page de livre s’ouvrent depuis votre domaine.
 
-Si le port hôte `8080` est déjà occupé, choisis un autre `BABEL_PORT` dans les variables du projet. Le port interne du domaine reste `8080`, même si tu changes le port hôte.
+Si le port hôte `8080` est déjà occupé, choisissez un autre `BABEL_PORT` dans les variables du projet. Le port interne du domaine reste `8080`, même si vous changez le port hôte.
 
 ## Organisation du code
 
