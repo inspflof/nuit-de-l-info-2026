@@ -22,20 +22,26 @@
   left: 50%;
   transform: translateX(-50%);
 }
+/* Bounds and contours of the four shelves in the 880 × 692 plan artwork. */
 .wall-link {
-  top: 16.2%;
-  left: 66.8%;
-  width: 18.6%;
-  height: 34.5%;
+  top: 16.4321%;
+  left: 66.2325%;
+  width: 19.8646%;
+  height: 34.0943%;
   color: var(--cream);
+  clip-path: polygon(17.098% 0, 100% 91.495%, 82.902% 100%, 0 8.505%);
 }
 .wall-link[data-wall="2"],
 .wall-link[data-wall="3"] {
-  top: 49.3%;
+  top: 49.4737%;
 }
 .wall-link[data-wall="3"],
 .wall-link[data-wall="4"] {
-  left: 14.5%;
+  left: 13.9029%;
+}
+.wall-link[data-wall="2"],
+.wall-link[data-wall="4"] {
+  clip-path: polygon(82.902% 0, 100% 8.505%, 17.098% 100%, 0 91.495%);
 }
 .plan-passage {
   left: 38%;
@@ -48,16 +54,24 @@
 .plan-passage.south {
   bottom: 1%;
 }
-.plan-passage:is(:hover, :focus-visible, :active),
-.wall-link:is(:hover, :focus-visible, :active) {
+.plan-passage:is(:hover, :focus-visible, :active) {
   color: var(--gold);
   background: #c9a24d18;
   box-shadow: inset 0 0 0 1px #c9a24d9e;
 }
 
+.wall-link:is(:hover, :focus-visible, :active) {
+  color: #fff1be;
+  background: #c9a24d42;
+}
+
+.wall-link:focus-visible {
+  text-decoration: underline;
+}
+
 .plan-passage:active,
 .wall-link:active {
-  background: #c9a24d35;
+  background: #c9a24d61;
 }
 
 @media (prefers-reduced-motion: no-preference) {

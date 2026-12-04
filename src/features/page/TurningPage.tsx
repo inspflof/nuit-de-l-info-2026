@@ -1,12 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { finishPageTurn, type Page, type PageSpread } from './turningPageState'
 import './TurningPage.css'
-
-type Page = {
-  id: string
-  label: string
-  number: number
-  text: string
-}
 
 function LeafText({ label, text }: Pick<Page, 'label' | 'text'>) {
   return (
@@ -19,7 +13,7 @@ function LeafText({ label, text }: Pick<Page, 'label' | 'text'>) {
 
 export function TurningPage({ id, label, number, text }: Page) {
   const page = { id, label, number, text }
-  const [spread, setSpread] = useState<{ current: Page; previous?: Page }>({ current: page })
+  const [spread, setSpread] = useState<PageSpread>({ current: page })
 
   if (spread.current.id !== id) {
     setSpread({ current: page, previous: spread.current })
@@ -49,7 +43,7 @@ export function TurningPage({ id, label, number, text }: Page) {
             className="turning-sheet"
             onAnimationEnd={event => {
               if (event.target === event.currentTarget) {
-                setSpread(current => current.current.id === id ? { current: current.current } : current)
+                setSpread(current => finishPageTurn(current, spread.current))
               }
             }}
           >

@@ -2,6 +2,7 @@ import { createMemoryHistory, RouterProvider } from '@tanstack/react-router'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { getRouter } from './router'
+import { Route as searchRoute } from './routes/recherche'
 
 // Vite normally compiles this boundary into a server call in the browser.
 // Execute the validator and handler locally for the server-rendered route tests.
@@ -50,6 +51,48 @@ describe('navigation dans la bibliothèque', () => {
     expect(result).not.toBeNull()
     const html = await renderRoute(result![1])
     expect(html).toMatch(/<pre[^>]*>echo des mots/)
+  })
+
+  it('propose une page d’exemple avant la première recherche', async () => {
+    const html = await renderRoute('/recherche?q=')
+
+    expect(html).toContain('Ouvrir la page 128')
+    expect(html).toContain('/page/128')
+  })
+
+  it.each([
+    [123, '123'],
+    [true, 'true'],
+    [null, 'null'],
+    [[], ''],
+  ])('normalise les valeurs de recherche provenant de l’URL', (q, expected) => {
+    const validate = searchRoute.options.validateSearch
+    if (typeof validate !== 'function') throw new Error('Validateur de recherche introuvable')
+    expect(validate({ q })).toEqual({ q: expected })
+  })
+
+  it('affiche un résultat vide pour un fragment hors alphabet', async () => {
+    const html = await renderRoute('/recherche?q=%21')
+
+    expect(html).toContain('Ce fragment est introuvable')
+    expect(html).not.toContain('Lire le fragment')
+  })
+
+  it('refuse un fragment encodé en dehors de l’alphabet du livre', async () => {
+    const html = await renderRoute('/room/r/shelf/s/book/b/page/fragment-ff')
+
+    expect(html).not.toContain('Page / Fragment')
+    expect(html).toContain('class="page-text"')
+  })
+
+  it('relie les passages aux galeries voisines, y compris aux bornes de l’atlas', async () => {
+    const first = await renderRoute('/room/0000')
+    const last = await renderRoute('/room/ffff')
+    const legacy = await renderRoute('/room/ancienne-galerie')
+
+    expect(first).toContain('class="plan-passage south" href="/room/ffff"')
+    expect(last).toContain('class="plan-passage north" href="/room/0000"')
+    expect(legacy).toContain('class="plan-passage south" href="/room/7c41"')
   })
 
   it('affiche la page 404 et permet de revenir à l’accueil', async () => {
