@@ -25,7 +25,7 @@
   cursor: pointer;
   font-size: 1.4rem;
 }
-.fragment-form button:hover {
+.fragment-form button:is(:hover, :focus-visible, :active) {
   color: var(--ink);
   background: var(--gold);
 }
@@ -36,4 +36,36 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.fragment-form:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px #c9a24d28;
+}
+
+.fragment-form button:active {
+  background: #e2bc66;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fragment-form {
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .fragment-form button {
+    transition: color 160ms ease, background-color 160ms ease;
+  }
+
+  .fragment-form button > span {
+    display: inline-block;
+    transition: transform 180ms ease;
+  }
+
+  .fragment-form button:is(:hover, :focus-visible) > span {
+    transform: translateX(0.2rem);
+  }
+
+  .fragment-form button:active > span {
+    transform: translateX(0.35rem);
+  }
 }

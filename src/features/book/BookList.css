@@ -38,8 +38,7 @@
   color: #e9d4ac;
   text-shadow: 0 1px #1a100a;
 }
-.book-spine:hover,
-.book-spine:focus-visible {
+.book-spine:is(:hover, :focus-visible, :active) {
   background: #e4b85c35;
   color: #fff1be;
   outline: 1px solid var(--gold);
@@ -63,4 +62,34 @@
 .book-spine {
   justify-content: start;
   padding-inline-start: 0.7rem;
+}
+
+.book-spine:active {
+  background: #e4b85c61;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-spine {
+    isolation: isolate;
+    transition: color 160ms ease, background-color 160ms ease;
+  }
+
+  .book-spine::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-inline: 1px solid #e4b85c59;
+    background: linear-gradient(#e4b85c55, #e4b85c0d);
+    opacity: 0;
+    transform: scaleY(0.35);
+    transform-origin: top;
+    transition: opacity 170ms ease, transform 220ms ease-out;
+    pointer-events: none;
+  }
+
+  .book-spine:is(:hover, :focus-visible, :active)::before {
+    opacity: 1;
+    transform: scaleY(1);
+  }
 }

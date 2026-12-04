@@ -16,7 +16,7 @@ export function FragmentForm({ query = '', label = 'Chercher un fragment' }: { q
     }}>
       <label htmlFor={id} className="visually-hidden">{label}</label>
       <input id={id} name="q" maxLength={FRAGMENT_LIMIT} defaultValue={query} placeholder="Chercher un fragment…" required />
-      <button type="submit" aria-label="Lancer la recherche">→</button>
+      <button type="submit" aria-label="Lancer la recherche"><span aria-hidden="true">→</span></button>
     </form>
   )
 }

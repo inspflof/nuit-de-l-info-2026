@@ -48,16 +48,48 @@
 .plan-passage.south {
   bottom: 1%;
 }
-.plan-passage:hover,
-.wall-link:hover,
-.wall-link:focus-visible {
+.plan-passage:is(:hover, :focus-visible, :active),
+.wall-link:is(:hover, :focus-visible, :active) {
   color: var(--gold);
   background: #c9a24d18;
   box-shadow: inset 0 0 0 1px #c9a24d9e;
 }
 
-.plan-passage:focus-visible {
-  color: var(--gold);
-  background: #c9a24d18;
-  box-shadow: inset 0 0 0 1px #c9a24d9e;
+.plan-passage:active,
+.wall-link:active {
+  background: #c9a24d35;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plan-passage,
+  .wall-link {
+    transition: color 160ms ease, background-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .plan-passage::after {
+    content: "";
+    position: absolute;
+    inset-inline: 16%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transform: translateY(var(--passage-travel));
+    transition: transform 230ms ease-out, opacity 180ms ease;
+    pointer-events: none;
+  }
+
+  .plan-passage.north::after {
+    --passage-travel: 0.6rem;
+    top: 10%;
+  }
+
+  .plan-passage.south::after {
+    --passage-travel: -0.6rem;
+    bottom: 10%;
+  }
+
+  .plan-passage:is(:hover, :focus-visible, :active)::after {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

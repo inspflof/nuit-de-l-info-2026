@@ -7,7 +7,21 @@
   border-top: 1px solid #a68a5e;
   font: 0.85rem var(--mono);
 }
-.page-link:hover {
+.page-link:is(:hover, :focus-visible, :active) {
   color: #693d2d;
   text-decoration: underline;
+}
+
+.page-link:active {
+  background: #8c622d22;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-link {
+    transition: background-color 160ms ease, color 160ms ease, text-indent 180ms ease;
+  }
+
+  .page-link:is(:hover, :focus-visible) {
+    text-indent: 0.4rem;
+  }
 }

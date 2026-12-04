@@ -33,13 +33,35 @@
   background: #21170f;
 }
 .hex-button.primary,
-.hex-button:hover {
+.hex-button:is(:hover, :focus-visible) {
   color: #20170d;
 }
 .hex-button.primary::after,
-.hex-button:hover::after {
+.hex-button:is(:hover, :focus-visible)::after {
   background: var(--gold);
 }
-.hex-button.primary:hover::after {
+.hex-button.primary:is(:hover, :focus-visible)::after {
   background: #e2bc66;
+}
+
+.hex-button:active::after {
+  background: #d7af62;
+}
+
+.hex-button:active {
+  color: #20170d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hex-button {
+    transition: color 160ms ease;
+  }
+
+  .hex-button::after {
+    transition: background-color 160ms ease, inset 160ms ease;
+  }
+
+  .hex-button:active::after {
+    inset: 3px;
+  }
 }
