@@ -44,6 +44,14 @@ describe('navigation dans la bibliothèque', () => {
     }
   })
 
+  it('refuse une adresse de lecture trop longue', async () => {
+    const pageId = 'a'.repeat(1025)
+    const html = await renderRoute(`/room/r/shelf/s/book/b/page/${pageId}`)
+
+    expect(html).toContain('Cote introuvable / 404')
+    expect(html).not.toContain('class="page-text"')
+  })
+
   it('génère un texte de 40 lignes stable pour une adresse donnée', async () => {
     const bookPath = '/room/r/shelf/s/book/b/page/'
     const readPage = async (id: string) => {

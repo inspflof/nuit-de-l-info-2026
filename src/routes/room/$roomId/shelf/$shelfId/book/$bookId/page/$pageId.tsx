@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { createHash } from 'node:crypto'
 import { Hexagons, LibraryScene, shortId } from '../../../../../../../../features/library/LibraryScene'
@@ -7,6 +7,7 @@ import '../../../../../../../../features/page/Reading.css'
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz ,."
 const LINES = 40
 const COLS = 80
+const MAX_ADDRESS_LENGTH = 1024
 
 function seedFromString(input: string): number {
   const digest = createHash("sha256").update(input, "utf8").digest();
@@ -42,11 +43,16 @@ function generatePage(canonicalKey: string): string {
   return lines.join("\n");
 }
 
+function validateAddress(key: unknown): string {
+  if (typeof key !== 'string' || key.length === 0 || key.length > MAX_ADDRESS_LENGTH) {
+    throw notFound()
+  }
+
+  return key
+}
+
 const readPage = createServerFn({ method: 'GET' })
-  .validator((key: unknown) => {
-    if (typeof key !== 'string') throw new TypeError('Adresse de page invalide')
-    return key
-  })
+  .validator(validateAddress)
   .handler(({ data }) => generatePage(data))
 
 export const Route = createFileRoute(
