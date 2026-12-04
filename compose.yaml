@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    init: true
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: .
+      target: nginx
+    depends_on:
+      - app
+    ports:
+      - "${BABEL_PORT:-8080}:80"
+    restart: unless-stopped

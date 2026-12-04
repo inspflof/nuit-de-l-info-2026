@@ -24,6 +24,23 @@ npm run build
 
 Le rapport de couverture est écrit dans `coverage/lcov.info`. Pour prévisualiser le build, lance `npx vite preview` après la compilation.
 
+## Déployer avec Docker et Nginx
+
+Avec Docker et le plugin Compose, construis et démarre les deux services.
+
+```bash
+docker compose up --build -d
+```
+
+Ouvre `http://localhost:8080`. La variable `BABEL_PORT` permet de choisir un autre port sur la machine hôte.
+
+```bash
+docker compose logs -f
+docker compose down
+```
+
+Nginx sert les fichiers statiques et transmet les routes et les appels serveur à TanStack Start. Seul le port de Nginx est publié. Pour une mise en ligne en HTTPS, place ce service derrière un frontal TLS ou configure un certificat dans Nginx.
+
 ## Organisation du code
 
 - `src/routes` contient les écrans et leurs adresses.
