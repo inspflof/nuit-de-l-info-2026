@@ -34,7 +34,7 @@ function SearchPage() {
           <section>
             <h2 className="eyebrow">{q ? 'Résultat' : 'Exemple'}</h2>
             {q && !isMatch ? (
-              <p className="editorial-note">Ce fragment est introuvable avec l’alphabet de la bibliothèque.</p>
+              <p className="editorial-note" role="status">Ce fragment est introuvable avec l’alphabet de la bibliothèque. Utilise des lettres, des espaces, des virgules ou des points.</p>
             ) : (
               <>
                 {isMatch && <p className="result-fragment">« {fragment} »</p>}

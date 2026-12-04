@@ -23,5 +23,5 @@ export function LibraryContent() {
     }
   }, [currentScreen])
 
-  return <main className="library-content" ref={main}><Outlet /></main>
+  return <main id="contenu" tabIndex={-1} className="library-content" ref={main}><Outlet /></main>
 }

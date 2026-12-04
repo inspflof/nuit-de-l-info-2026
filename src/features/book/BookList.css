@@ -6,11 +6,7 @@
   position: relative;
   min-width: 630px;
   aspect-ratio: 894 / 621;
-}
-.bookcase img {
-  display: block;
-  width: 100%;
-  height: auto;
+  background: url("/maquette/rayonnages.webp") center / 100% 100% no-repeat;
 }
 .bookcase-row {
   position: absolute;
@@ -28,6 +24,8 @@
   position: absolute;
   top: 4%;
   bottom: 2%;
+  left: var(--spine-left);
+  width: var(--spine-width);
   display: flex;
   align-items: center;
   justify-content: end;
@@ -91,5 +89,51 @@
   .book-spine:is(:hover, :focus-visible, :active)::before {
     opacity: 1;
     transform: scaleY(1);
+  }
+}
+
+@media (max-width: 700px) {
+  .shelf-scroll {
+    overflow: visible;
+  }
+
+  .bookcase {
+    min-width: 0;
+    aspect-ratio: auto;
+    display: grid;
+    gap: 0.75rem;
+    background: none;
+  }
+
+  .bookcase-row {
+    position: static;
+    height: auto;
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding: 0.5rem;
+    align-items: center;
+    background: #1b140e;
+    border-bottom: 2px solid #6f5131;
+  }
+
+  .bookcase-number {
+    position: static;
+    flex: none;
+  }
+
+  .bookcase-row .book-spine {
+    position: relative;
+    inset: auto;
+    width: auto;
+    flex: none;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.5rem;
+    border: 1px solid #6f5131;
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 0.72rem;
+    justify-content: center;
   }
 }

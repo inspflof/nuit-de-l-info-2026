@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link } from '@tanstack/react-router'
 import shelfArt from './shelfArt.json'
 import './BookList.css'
@@ -8,10 +9,9 @@ export default function BookList({ roomId, shelfId }: {
 }) {
   return (
     <div className="shelf-scroll">
-      <div className="bookcase" aria-label="Volumes du rayonnage">
-        <img src="/maquette/rayonnages.png" width="894" height="621" alt="" />
+      <section className="bookcase" aria-label="Volumes du rayonnage">
         {shelfArt.map(({ top, spines }, row) => (
-          <div className="bookcase-row" key={top} style={{ top: `${top}%` }}>
+          <div className="bookcase-row" role="group" aria-label={`Étagère ${row + 1}`} key={top} style={{ top: `${top}%` }}>
             <span className="bookcase-number" aria-hidden="true">0{row + 1}</span>
             {spines.map(({ title, left, width }, column) => {
               const bookId = String(row * 32 + column + 1)
@@ -21,7 +21,7 @@ export default function BookList({ roomId, shelfId }: {
                   to="/room/$roomId/shelf/$shelfId/book/$bookId"
                   params={{ roomId, shelfId, bookId }}
                   className="book-spine"
-                  style={{ left: `${left}%`, width: `${width}%` }}
+                  style={{ '--spine-left': `${left}%`, '--spine-width': `${width}%` } as CSSProperties}
                   aria-label={`Étagère ${row + 1}, volume ${column + 1} · ${title}`}
                 >
                   {title}
@@ -30,7 +30,7 @@ export default function BookList({ roomId, shelfId }: {
             })}
           </div>
         ))}
-      </div>
+      </section>
     </div>
   )
 }

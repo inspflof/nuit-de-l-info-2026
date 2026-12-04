@@ -69,3 +69,9 @@
     transform: translateX(0.35rem);
   }
 }
+
+@media (max-width: 600px) {
+  .fragment-form input {
+    font-size: 1rem;
+  }
+}

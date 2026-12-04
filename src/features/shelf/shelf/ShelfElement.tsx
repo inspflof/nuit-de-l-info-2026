@@ -6,15 +6,17 @@ export default function ShelfElement({ roomId, shelfId, index }: {
   shelfId: string
   index: number
 }) {
+  const label = `Mur ${String(index + 1).padStart(2, '0')}`
+
   return (
     <Link
       className="wall-link"
       data-wall={shelfId}
       to="/room/$roomId/shelf/$shelfId"
       params={{ roomId, shelfId }}
-      aria-label={`Rayonnage ${index + 1}, cote ${shortId(shelfId)}`}
+      aria-label={`${label}, cote ${shortId(shelfId)}`}
     >
-      Mur {String(index + 1).padStart(2, '0')}
+      {label}
     </Link>
   )
 }

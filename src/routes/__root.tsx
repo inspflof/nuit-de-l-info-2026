@@ -26,10 +26,11 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <RootDocument>
+      <a className="skip-link" href="#contenu">Aller au contenu</a>
       <header className="site-header">
         <div className="site-header-inner">
           <Link to="/" className="brand">
-            <img className="brand-mark" src="/maquette/sceau.png" width="36" height="38" alt="" />
+            <img className="brand-mark" src="/maquette/sceau.webp" width="36" height="38" alt="" />
             <span>La Bibliothèque de Babel</span>
           </Link>
           <nav aria-label="Navigation principale">
@@ -49,8 +50,9 @@ function MissingPage() {
   return (
     <LibraryScene>
       <div className="missing-page">
-        <img src="/maquette/livre-vierge.png" width="470" height="284" alt="" />
+        <img src="/maquette/livre-vierge.webp" width="470" height="284" alt="" />
         <h1>Cote introuvable / 404</h1>
+        <p>Cette adresse ne correspond à aucune page de la bibliothèque. Vérifie le lien ou retourne à l’accueil.</p>
         <Link to="/" className="hex-button primary"><span>Revenir à l’accueil</span></Link>
       </div>
     </LibraryScene>

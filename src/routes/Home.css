@@ -5,7 +5,7 @@
   text-align: center;
   background:
     linear-gradient(#14100c40, #14100c40),
-    url("/maquette/seuil.png") center / cover no-repeat,
+    url("/maquette/seuil.webp") center / cover no-repeat,
     radial-gradient(ellipse at center, #302217, var(--ink) 70%);
 }
 .home-intro {

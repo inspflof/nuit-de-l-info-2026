@@ -25,6 +25,12 @@
 }
 
 .missing-page {
-  background: url("/maquette/orbites.png") center 2% / min(100%, 700px) auto
+  background: url("/maquette/orbites.webp") center 2% / min(100%, 700px) auto
     no-repeat;
+}
+
+.missing-page p {
+  max-width: 35ch;
+  font-size: 1.2rem;
+  color: var(--muted);
 }

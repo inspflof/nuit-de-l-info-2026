@@ -107,3 +107,35 @@
     transform: translateY(0);
   }
 }
+
+@media (max-width: 600px) {
+  .gallery-plan {
+    aspect-ratio: auto;
+  }
+
+  .plan-art,
+  .plan-passage,
+  .wall-link {
+    position: relative;
+  }
+
+  .plan-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .plan-links :is(.wall-link, .plan-passage) {
+    inset: auto;
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    padding: 0.5rem;
+    border: 1px solid #6f5131;
+    border-radius: 0.25rem;
+    clip-path: none;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+}

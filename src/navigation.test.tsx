@@ -6,11 +6,19 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getRouter } from './router'
 
+const failNextRead = vi.hoisted(() => ({ value: false }))
+
 vi.mock('@tanstack/react-start', () => ({
   createServerFn: () => ({
     validator: (validate: (value: unknown) => string) => ({
       handler: (handle: (input: { data: string }) => string) =>
-        ({ data }: { data: unknown }) => handle({ data: validate(data) }),
+        ({ data }: { data: unknown }) => {
+          if (failNextRead.value) {
+            failNextRead.value = false
+            throw new Error('Détail interne de test')
+          }
+          return handle({ data: validate(data) })
+        },
     }),
   }),
 }))
@@ -84,6 +92,23 @@ describe('interactions de navigation', () => {
 
     expect(router.state.location.pathname).toBe('/')
     expect(event.defaultPrevented).toBe(false)
+  })
+
+  it('explique une erreur de chargement et permet de réessayer', async () => {
+    const router = await start(book)
+    failNextRead.value = true
+
+    await act(async () => {
+      await router.navigate({
+        to: '/room/$roomId/shelf/$shelfId/book/$bookId/page/$pageId',
+        params: { roomId: '7c42', shelfId: '2', bookId: '81', pageId: '128' },
+      })
+    })
+
+    expect(element('main h1').textContent).toBe('Impossible de charger cette page')
+    expect(element('main').textContent).not.toContain('Détail interne de test')
+    await act(async () => { element('.library-error button').click() })
+    expect(element('.leaf-content h2').textContent).toBe('Page / 128')
   })
 
   it('saute à une page depuis le sommaire', async () => {
