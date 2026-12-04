@@ -1,0 +1,90 @@
+.reading-layout {
+  --scene-columns: minmax(0, 0.6fr) minmax(0, 2fr);
+}
+.volume-address {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 0.8rem;
+  font: 0.76rem var(--mono);
+  color: var(--muted);
+  margin-block: 1.5rem;
+}
+.volume-address dd {
+  margin: 0;
+  color: var(--gold);
+}
+.open-book {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  background: #643f26;
+  border: 0.45rem solid #643f26;
+  border-radius: 0.7rem;
+  color-scheme: light;
+  color: #322215;
+  box-shadow:
+    0 0.75rem 0 -0.28rem #392719,
+    0 1.4rem 2.75rem #0009;
+}
+.book-frontispiece,
+.book-paper {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  box-shadow: inset 0 0 1.2rem #8c622d45;
+}
+.book-frontispiece {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 7rem;
+  text-align: center;
+  background: linear-gradient(90deg, #e1cc9e, #f1e2bb 80%, #b89a65);
+  border-radius: 0.4rem 0.15rem 0 0.35rem;
+}
+.book-frontispiece .hexagons {
+  width: 65%;
+  color: #876739;
+  --hex-fill: #ead9af;
+}
+.book-frontispiece .eyebrow,
+.book-paper .eyebrow {
+  color: #684f30;
+}
+.frontispiece-title {
+  font-size: clamp(1.6rem, 3vw, 2.8rem);
+  line-height: 1;
+}
+.frontispiece-title em {
+  display: block;
+  color: #693d2d;
+  overflow-wrap: anywhere;
+}
+.book-paper {
+  background: linear-gradient(90deg, #c0a472, #f3e5c4 10%, #ecdbb1);
+  border-radius: 0.15rem 0.4rem 0.35rem 0;
+}
+.book-paper h2 {
+  margin-bottom: 1rem;
+}
+
+.page-scroll {
+  overflow: auto;
+  padding-bottom: 0.5rem;
+}
+.page-scroll pre {
+  margin: 0;
+  font: 0.68rem/1.45 var(--mono);
+}
+
+@media (max-width: 480px) {
+  .open-book {
+    grid-template-columns: 1fr;
+  }
+  .book-frontispiece {
+    min-height: 12rem;
+    gap: 4rem;
+  }
+  .book-frontispiece .hexagons {
+    top: 46%;
+    width: 5rem;
+  }
+}

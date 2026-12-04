@@ -23,9 +23,9 @@ async function renderRoute(path: string) {
 
 describe('navigation dans la bibliothèque', () => {
   it.each([
-    ['/', 'Room', '/room/'],
-    ['/room/r', 'Shelf', '/room/r/shelf/'],
-    ['/room/r/shelf/s', 'Book', '/room/r/shelf/s/book/'],
+    ['/', 'Galerie', '/room/'],
+    ['/room/r', 'Mur', '/room/r/shelf/'],
+    ['/room/r/shelf/s', 'Volume', '/room/r/shelf/s/book/'],
     ['/room/r/shelf/s/book/b', 'Page', '/room/r/shelf/s/book/b/page/'],
   ])('affiche les dix liens de %s', async (path, label, prefix) => {
     const html = await renderRoute(path)
@@ -34,11 +34,13 @@ describe('navigation dans la bibliothèque', () => {
     expect(links).toHaveLength(10)
     expect(new Set(links.map(([, href]) => href)).size).toBe(10)
 
-    for (const [, href, text] of links) {
+    for (const [index, [, href, text]] of links.entries()) {
       expect(href.startsWith(prefix)).toBe(true)
       const id = href.slice(prefix.length)
       expect(id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
-      expect(text).toBe(`${label} : ${id.slice(24, 32)}`)
+      expect(text).toBe(label === 'Galerie'
+        ? `${label} : ${id.slice(-8)}`
+        : `${label} ${String(index + 1).padStart(2, '0')}`)
     }
   })
 

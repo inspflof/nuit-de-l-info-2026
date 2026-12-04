@@ -1,0 +1,26 @@
+.room-directory {
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: 3rem var(--gutter) 4rem;
+  border-top: 1px solid var(--line);
+}
+.room-directory h2 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  margin-bottom: 1.25rem;
+}
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.8rem;
+}
+.room-link {
+  display: block;
+  padding: 1rem;
+  border: 1px solid #5e4630;
+  background: #21180f;
+  font: 0.82rem var(--mono);
+}
+.room-link:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}

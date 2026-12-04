@@ -1,0 +1,13 @@
+.page-index {
+  display: grid;
+  gap: 0.2rem;
+}
+.page-link {
+  padding: 0.55rem 0;
+  border-top: 1px solid #a68a5e;
+  font: 0.85rem var(--mono);
+}
+.page-link:hover {
+  color: #693d2d;
+  text-decoration: underline;
+}

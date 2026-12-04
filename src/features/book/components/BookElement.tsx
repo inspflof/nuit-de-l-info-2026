@@ -1,26 +1,20 @@
-import { Link } from "@tanstack/react-router"
-import { v7 as uuidv7 } from "uuid"
+import { Link } from '@tanstack/react-router'
+import { shortId } from '../../library/LibraryScene'
 
-type Props = {
-    roomId: string;
-    shelfId: string;
-}
-
-export default function BookElement({
-    roomId,
-    shelfId
-}: Props) {
-    const bookId = uuidv7()
-    const shortId = bookId.slice(24, 32)
-
-    return (
-        <div>
-            <Link 
-                to="/room/$roomId/shelf/$shelfId/book/$bookId" 
-                params={{ roomId, shelfId, bookId }}
-            >
-                Book : { shortId }
-            </Link>
-        </div>
-    )
+export default function BookElement({ roomId, shelfId, bookId, index }: {
+  roomId: string
+  shelfId: string
+  bookId: string
+  index: number
+}) {
+  return (
+    <Link
+      className="book-spine"
+      to="/room/$roomId/shelf/$shelfId/book/$bookId"
+      params={{ roomId, shelfId, bookId }}
+      aria-label={`Volume ${index + 1}, cote ${shortId(bookId)}`}
+    >
+      Volume {String(index + 1).padStart(2, '0')}
+    </Link>
+  )
 }

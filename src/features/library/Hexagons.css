@@ -1,0 +1,36 @@
+.hexagons {
+  position: absolute;
+  pointer-events: none;
+  width: min(91%, 55rem);
+  aspect-ratio: 1.45;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  color: #967343;
+  --hex: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.hexagons i {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--hex);
+  background: currentColor;
+  opacity: 0.44;
+}
+.hexagons i::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  clip-path: var(--hex);
+  background: var(--hex-fill, #241a11);
+}
+.hexagons i:nth-child(2) {
+  inset: 3%;
+  opacity: 0.55;
+}
+.hexagons i:nth-child(3) {
+  inset: 6%;
+  opacity: 0.48;
+}
+.hexagons i:nth-child(4) {
+  inset: 10%;
+  opacity: 0.32;
+}

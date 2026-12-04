@@ -1,0 +1,57 @@
+.scene {
+  position: relative;
+  isolation: isolate;
+  max-width: 100rem;
+  min-height: 44rem;
+  margin-inline: auto;
+  padding: 1.6rem var(--gutter) clamp(2.5rem, 6vw, 5rem);
+  background: radial-gradient(ellipse at 63% 45%, #291d12, transparent 70%);
+}
+.scene-trail {
+  position: relative;
+  z-index: 1;
+  color: var(--muted);
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.scene-trail a:hover {
+  color: var(--cream);
+  text-decoration: underline;
+}
+
+.scene-layout {
+  display: grid;
+  grid-template-columns: var(
+    --scene-columns,
+    minmax(0, 0.9fr) minmax(0, 1.8fr)
+  );
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  min-height: 36rem;
+  padding-top: 2rem;
+}
+.scene-copy h1 {
+  font-size: clamp(3.35rem, 6vw, 5.2rem);
+  line-height: 0.9;
+  margin-block: 0.6rem 1.25rem;
+}
+.scene-description {
+  max-width: 24ch;
+  margin-top: 1rem;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  line-height: 1.18;
+}
+
+@media (max-width: 800px) {
+  .scene {
+    min-height: auto;
+  }
+  .scene-layout {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .scene-description {
+    max-width: 34ch;
+  }
+}

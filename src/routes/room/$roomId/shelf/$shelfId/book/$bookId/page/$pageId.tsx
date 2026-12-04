@@ -1,6 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { createHash } from 'node:crypto'
+import { Hexagons, LibraryScene, shortId } from '../../../../../../../../features/library/LibraryScene'
+import '../../../../../../../../features/page/Reading.css'
 
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz ,."
 const LINES = 40
@@ -58,5 +60,33 @@ export const Route = createFileRoute(
 function RouteComponent() {
   const page = Route.useLoaderData()
 
-  return <pre>{page}</pre>
+  const { roomId, shelfId, bookId, pageId } = Route.useParams()
+
+  return (
+    <LibraryScene trail={<><Link to="/room/$roomId/shelf/$shelfId/book/$bookId" params={{ roomId, shelfId, bookId }}><span>Volume {shortId(bookId)}</span></Link> › Page {shortId(pageId)}</>}>
+      <div className="scene-layout reading-layout">
+        <div className="scene-copy">
+          <p className="eyebrow">Salle de lecture</p>
+          <h1>Le livre <em>ouvert</em></h1>
+          <dl className="volume-address">
+            <dt>Galerie</dt><dd>{shortId(roomId)}</dd>
+            <dt>Rayonnage</dt><dd>{shortId(shelfId)}</dd>
+            <dt>Volume</dt><dd>{shortId(bookId)}</dd>
+          </dl>
+          <Link className="hex-button" to="/room/$roomId/shelf/$shelfId/book/$bookId" params={{ roomId, shelfId, bookId }}><span>← Retour au sommaire</span></Link>
+        </div>
+        <div className="open-book">
+          <div className="book-frontispiece">
+            <p className="eyebrow">La Bibliothèque de Babel</p>
+            <Hexagons />
+            <p className="frontispiece-title">Volume <em>{shortId(bookId)}</em></p>
+          </div>
+          <div className="book-paper">
+            <h2 className="eyebrow">Page / {shortId(pageId)}</h2>
+            <div className="page-scroll" role="region" aria-label="Texte de la page" tabIndex={0}><pre>{page}</pre></div>
+          </div>
+        </div>
+      </div>
+    </LibraryScene>
+  )
 }

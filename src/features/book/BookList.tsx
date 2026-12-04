@@ -1,23 +1,16 @@
-import BookElement from "./components/BookElement"
+import BookElement from './components/BookElement'
+import './BookList.css'
 
-type Props = {
-    roomId: string;
-    shelfId: string;
-}
-
-export default function BookList({
-    roomId,
-    shelfId
-}: Props) {
-    return (
-        <div>
-            {Array.from({ length: 10 }, (_, index) => (
-                <BookElement 
-                    key={index}
-                    roomId={roomId}
-                    shelfId={shelfId}
-                />
-            ))}
-        </div>
-    )
+export default function BookList({ roomId, shelfId, books }: {
+  roomId: string
+  shelfId: string
+  books: string[]
+}) {
+  return (
+    <div className="bookcase" aria-label="Volumes du rayonnage">
+      {books.map((bookId, index) => (
+        <BookElement key={bookId} roomId={roomId} shelfId={shelfId} bookId={bookId} index={index} />
+      ))}
+    </div>
+  )
 }

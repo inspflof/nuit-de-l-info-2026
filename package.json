@@ -20,6 +20,8 @@
   },
   "homepage": "https://github.com/inspflof/nuit-de-l-info-2026#readme",
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
     "@tanstack/react-router": "^1.170.46",
     "@tanstack/react-start": "^1.170.0",
     "react": "^19.3.1",

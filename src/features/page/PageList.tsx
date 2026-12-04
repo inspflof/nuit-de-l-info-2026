@@ -1,26 +1,17 @@
-import PageElement from "./components/PageElement"
+import PageElement from './components/PageElement'
+import './PageList.css'
 
-type Props = {
-    roomId: string;
-    shelfId: string;
-    bookId: string;
-}
-
-export default function PageList({
-    roomId,
-    shelfId,
-    bookId
-}: Props) {
-    return (
-        <div>
-            {Array.from({ length: 10 }, (_, index) => (
-                <PageElement 
-                    key={index}
-                    roomId={roomId}
-                    shelfId={shelfId}
-                    bookId={bookId}
-                />
-            ))}
-        </div>
-    )
+export default function PageList({ roomId, shelfId, bookId, pages }: {
+  roomId: string
+  shelfId: string
+  bookId: string
+  pages: string[]
+}) {
+  return (
+    <div className="page-index">
+      {pages.map((pageId, index) => (
+        <PageElement key={pageId} roomId={roomId} shelfId={shelfId} bookId={bookId} pageId={pageId} index={index} />
+      ))}
+    </div>
+  )
 }

@@ -1,24 +1,19 @@
-import { Link } from "@tanstack/react-router"
-import { v7 as uuidv7 } from "uuid"
+import { Link } from '@tanstack/react-router'
+import { shortId } from '../../library/LibraryScene'
 
-type Props = {
-    roomId: string
-}
-
-export default function ShelfElement({
-    roomId
-}: Props) {
-    const shelfId = uuidv7()
-    const shortId = shelfId.slice(24, 32)
-
-    return (
-        <div>
-            <Link 
-                to="/room/$roomId/shelf/$shelfId" 
-                params={{ roomId, shelfId }}
-            >
-                Shelf : { shortId }
-            </Link>
-        </div>
-    )
+export default function ShelfElement({ roomId, shelfId, index }: {
+  roomId: string
+  shelfId: string
+  index: number
+}) {
+  return (
+    <Link
+      className="wall-link"
+      to="/room/$roomId/shelf/$shelfId"
+      params={{ roomId, shelfId }}
+      aria-label={`Rayonnage ${index + 1}, cote ${shortId(shelfId)}`}
+    >
+      Mur {String(index + 1).padStart(2, '0')}
+    </Link>
+  )
 }
