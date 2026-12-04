@@ -27,6 +27,10 @@ ${menu}` }
         ...createLibraryIndex().map(id => `Galerie ${id.slice(-8)}  /room/${id}`)].join('\n') }
     case '/a-propos':
       return { body: `Inspirée de la nouvelle de Jorge Luis Borges, cette bibliothèque a été créée pour la Nuit de l’Info 2026.
+Dans la fiction, elle rassemble toutes les combinaisons possibles d’un même alphabet. On pourrait y lire l’histoire entière de l’humanité, passée, présente et future.
+
+Notre bibliothèque interactive reprend cette idée pour aborder le musée des réussites de l’humanité. Ses galeries invitent à imaginer les récits des découvertes, des inventions et des aventures collectives de 2006 à 2046.
+
 Chaque galerie comporte quatre murs et deux passages. Chaque volume compte ${PAGE_COUNT} pages.
 Une même adresse produit toujours le même texte.
 

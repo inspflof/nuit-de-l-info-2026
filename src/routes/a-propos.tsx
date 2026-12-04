@@ -10,7 +10,11 @@ function About() {
     <LibraryScene>
       <article className="editorial about">
         <h1>À propos</h1>
-        <p>Créé pour la Nuit de l’Info 2026, ce projet s’inspire de <cite>La Bibliothèque de Babel</cite>, une nouvelle de Jorge Luis Borges publiée en 1941. Borges y imagine une bibliothèque qui contient toutes les combinaisons possibles d’un même alphabet.</p>
+        <p>Créé pour la Nuit de l’Info 2026, ce projet s’inspire de <cite>La Bibliothèque de Babel</cite>, une nouvelle de Jorge Luis Borges publiée en 1941. Cette bibliothèque paraît infinie à l’échelle humaine. Ses livres rassemblent toutes les combinaisons possibles d’un même alphabet. On pourrait donc y lire l’histoire entière de l’humanité, passée, présente et future.</p>
+        <p>
+          Notre bibliothèque interactive reprend cette idée pour aborder le musée des réussites de l’humanité. Parcourez les galeries ou cherchez un fragment pour imaginer les textes qui raconteraient les découvertes, les inventions et les aventures collectives de 2006 à 2046.{' '}
+          <a href="https://www.nuitdelinfo.com/materiel_communication/2026/sujets/LaNuitDeLInfo2026-Sujet-1-Musee-2026.pdf">Lire le sujet national</a>.
+        </p>
         <div className="editorial-columns">
           <section className="about-section">
             <h2>Explorer les galeries</h2>

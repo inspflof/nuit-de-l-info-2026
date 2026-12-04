@@ -33,6 +33,10 @@
 .about > p {
   max-width: 59ch;
 }
+.about > p a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 .about-section h2 {
   font-size: clamp(1.7rem, 3vw, 2.3rem);
 }
