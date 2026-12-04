@@ -20,10 +20,10 @@ function Home() {
           <h1>La Bibliothèque <em>de Babel</em></h1>
           <p className="hero-quote">Quelque part dans l’infini, un livre contient ces mots.</p>
           <div className="hero-actions">
-            <Link to="/" hash="galeries" className="hex-button primary">
+            <Link to="/room/$roomId" params={{ roomId: rooms[0] }} className="hex-button primary">
               <span>Entrer dans la bibliothèque</span>
             </Link>
-            <Link to="/room/$roomId" params={{ roomId: rooms[0] }} className="hex-button">
+            <Link to="/room/$roomId/shelf/$shelfId" params={{ roomId: rooms[1], shelfId: rooms[2] }} className="hex-button">
               <span>Explorer au hasard&nbsp; ↗</span>
             </Link>
           </div>
