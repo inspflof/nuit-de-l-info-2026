@@ -1,0 +1,54 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root:active-view-transition-type(library-screen) {
+    view-transition-name: none;
+  }
+
+  :root:active-view-transition-type(library-screen) .library-content {
+    view-transition-name: library-content;
+  }
+
+  :root:active-view-transition-type(library-screen)::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-group(library-content) {
+    animation: none;
+  }
+
+  ::view-transition-image-pair(library-content) {
+    isolation: auto;
+  }
+
+  ::view-transition-old(library-content),
+  ::view-transition-new(library-content) {
+    object-fit: none;
+    object-position: top center;
+    mix-blend-mode: normal;
+    animation-duration: 220ms;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+  }
+
+  ::view-transition-old(library-content) {
+    animation-name: library-screen-exit;
+    animation-duration: 140ms;
+  }
+
+  ::view-transition-new(library-content) {
+    animation-name: library-screen-enter;
+  }
+}
+
+@keyframes library-screen-exit {
+  to {
+    opacity: 0;
+    transform: translateY(-0.2rem);
+  }
+}
+
+@keyframes library-screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.45rem);
+  }
+}

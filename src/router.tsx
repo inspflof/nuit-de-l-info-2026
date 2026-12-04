@@ -1,10 +1,19 @@
 import { createRouter } from '@tanstack/react-router'
+import { allowsMotion, canTransitionScreens, screenKey } from './features/library/screenTransition'
 import { routeTree } from './routeTree.gen'
 
 export function getRouter() {
   return createRouter({
     routeTree,
     scrollRestoration: true,
+    defaultViewTransition: canTransitionScreens() ? {
+      types: ({ fromLocation, toLocation }) => {
+        if (!fromLocation || screenKey(fromLocation.pathname) === screenKey(toLocation.pathname) || !allowsMotion()) {
+          return false
+        }
+        return ['library-screen']
+      },
+    } : false,
   })
 }
 
