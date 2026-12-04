@@ -1,8 +1,9 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { createHash } from 'node:crypto'
-import { Hexagons, LibraryScene, shortId } from '../../../../../../../../features/library/LibraryScene'
+import { LibraryScene, shortId } from '../../../../../../../../features/library/LibraryScene'
 import '../../../../../../../../features/page/Reading.css'
+import { OpenBook } from '../../../../../../../../features/page/OpenBook'
 
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz ,."
 const LINES = 40
@@ -81,17 +82,10 @@ function RouteComponent() {
           </dl>
           <Link className="hex-button" to="/room/$roomId/shelf/$shelfId/book/$bookId" params={{ roomId, shelfId, bookId }}><span>← Retour au sommaire</span></Link>
         </div>
-        <div className="open-book">
-          <div className="book-frontispiece">
-            <p className="eyebrow">La Bibliothèque de Babel</p>
-            <Hexagons />
-            <p className="frontispiece-title">Volume <em>{shortId(bookId)}</em></p>
-          </div>
-          <div className="book-paper">
-            <h2 className="eyebrow">Page / {shortId(pageId)}</h2>
-            <pre className="page-text">{page}</pre>
-          </div>
-        </div>
+        <OpenBook bookId={bookId}>
+          <h2 className="eyebrow">Page / {shortId(pageId)}</h2>
+          <pre className="page-text">{page}</pre>
+        </OpenBook>
       </div>
     </LibraryScene>
   )
